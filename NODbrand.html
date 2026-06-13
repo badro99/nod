@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>NOD · Brand & Identity System</title>
+<meta name="description" content="NOD — نوض. The brand system behind the alarm you can't kill from bed. Logo, colour, type, voice, motion." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D1531'/%3E%3Cline x1='14' y1='40' x2='50' y2='40' stroke='%23F4A52A' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M20 40a12 12 0 0 1 24 0' fill='none' stroke='%23F4A52A' stroke-width='4'/%3E%3Cline x1='32' y1='16' x2='32' y2='22' stroke='%23F4A52A' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='17' y1='23' x2='21' y2='27' stroke='%23F4A52A' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='47' y1='23' x2='43' y2='27' stroke='%23F4A52A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  /* ════════════════════════════════════════════════════════════
+     NOD — نوض · design tokens (self-contained · no external deps)
+     Midnight → sunrise → Majorelle. The palette of a wake-up.
+     ════════════════════════════════════════════════════════════ */
+  :root {
+    /* Foundation — the night before dawn */
+    --midnight: #0D1531;     /* primary dark · hero, covers */
+    --indigo:   #172143;     /* dark sections, raised dark surfaces */
+    --indigo-line: #2A375A;  /* hairlines on dark */
+
+    /* Sunrise — the warm spectrum (the signature) */
+    --amber:  #F4A52A;       /* PRIMARY accent · the sun, the wordmark */
+    --coral:  #EF6A41;       /* sunrise red-orange */
+    --gold:   #F8C95C;       /* first light, highlights */
+
+    /* Cool — a nod to Majorelle, never folkloric */
+    --majorelle: #3B57D6;
+    --teal:      #1FA98C;
+
+    /* Surfaces — warm bone, never pure white for backgrounds */
+    --paper:      #F7F4EE;
+    --paper-soft: #EFEAE0;
+    --surface:    #FFFFFF;
+    --ink:        #131C38;   /* deep navy text on light */
+
+    /* Warm neutrals */
+    --n-50:  #FAF8F4;
+    --n-100: #F1ECE2;
+    --n-200: #E5DFD3;
+    --n-300: #D2CABA;
+    --n-400: #A69E8E;
+    --n-500: #726A5E;
+    --n-600: #4C4639;
+    --n-700: #2D2A22;
+    --n-800: #1A1813;
+
+    /* Semantic */
+    --success: #1FA98C;
+    --warning: #E4A427;
+    --danger:  #E2533A;
+    --info:    #3B57D6;
+
+    /* Signature gradient — the dawn */
+    --dawn: linear-gradient(100deg, #F8C95C 0%, #F4A52A 45%, #EF6A41 100%);
+
+    /* Radii */
+    --r-sm: 6px; --r-md: 10px; --r-lg: 16px; --r-xl: 24px; --r-2xl: 32px;
+
+    /* Type */
+    --display: "Sora", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --sans:    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --arabic:  "Cairo", "Tajawal", "IBM Plex Sans Arabic", sans-serif;
+    --mono:    "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --spring: cubic-bezier(0.34, 1.5, 0.5, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; letter-spacing: -0.003em; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; max-width: 100%; }
+  button { font-family: inherit; cursor: pointer; border: 0; background: none; }
+  ::selection { background: rgba(244,165,42,0.28); }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+  .wrap-sm { max-width: 920px; margin: 0 auto; padding: 0 32px; }
+  .eyebrow { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--n-500); font-weight: 600; font-family: var(--sans); }
+  .mono { font-family: var(--mono); font-feature-settings: "tnum" 1; }
+  .ar { font-family: var(--arabic); direction: rtl; }
+
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 2px; }
+
+  /* ── Buttons ──────────────────────────────────────────── */
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 15px; font-family: var(--sans); letter-spacing: -0.01em; transition: transform 150ms var(--ease), background 200ms var(--ease), color 200ms var(--ease); white-space: nowrap; }
+  .btn:active { transform: scale(0.97); }
+  .btn-amber { background: var(--amber); color: var(--midnight); }
+  .btn-amber:hover { background: var(--gold); transform: translateY(-1px); }
+  .btn-ink { background: var(--ink); color: var(--paper); }
+  .btn-ink:hover { background: var(--midnight); transform: translateY(-1px); }
+  .btn-lg { padding: 16px 28px; font-size: 16px; }
+
+  /* ── The sun-O wordmark ───────────────────────────────────
+     "NOD" where the O rises as a sun over a horizon line.
+     Built in pure CSS so it scales with font-size (em units). ── */
+  .wm { font-family: var(--display); font-weight: 800; letter-spacing: -0.05em; line-height: 1; display: inline-flex; align-items: center; }
+  .wm .sun { color: var(--amber); width: 0.74em; height: 0.74em; margin: 0 0.05em; border-radius: 50%; border: 0.125em solid currentColor; position: relative; overflow: hidden; box-sizing: border-box; flex: 0 0 auto; }
+  .wm .sun::before { content: ""; position: absolute; left: -16%; right: -16%; top: 60%; height: 0.085em; background: currentColor; } /* horizon */
+  .wm .sun::after  { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: currentColor; } /* sun cresting — single tone */
+  .wm.mono-sun .sun { color: inherit; }
+
+  /* ── Nav ──────────────────────────────────────────────── */
+  .nav { position: sticky; top: 0; z-index: 60; background: rgba(13,21,49,0.82); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+  .nav .wm { font-size: 26px; color: var(--paper); }
+  .nav-links { display: flex; gap: 28px; font-size: 13.5px; color: #aab2c9; font-weight: 500; }
+  .nav-links a { position: relative; transition: color 200ms var(--ease); }
+  .nav-links a:hover { color: var(--paper); }
+  .nav-links a.cur { color: var(--amber); }
+  @media (max-width: 820px) { .nav-links { display: none; } }
+
+  /* ── Hero ─────────────────────────────────────────────── */
+  .hero { position: relative; background: var(--midnight); color: var(--paper); overflow: hidden; padding: 104px 0 96px; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 90% at 50% 128%, rgba(244,165,42,0.30), rgba(239,106,65,0.12) 38%, transparent 68%); pointer-events: none; }
+  .hero::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 26px 26px; mask-image: linear-gradient(to bottom, #000, transparent 70%); pointer-events: none; }
+  .hero .wrap { position: relative; z-index: 1; }
+  .hero h1 { font-family: var(--display); font-size: clamp(46px, 7.2vw, 104px); letter-spacing: -0.045em; line-height: 0.96; margin: 20px 0 22px; font-weight: 800; max-width: 14ch; }
+  .hero h1 em { font-style: normal; font-weight: 800; color: var(--amber); }
+  .hero p { font-size: 19px; color: #b9c0d6; line-height: 1.55; max-width: 600px; }
+  .hero .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .hero .meta .pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 15px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); font-size: 12.5px; letter-spacing: 0.04em; color: #cfd5e6; font-weight: 500; }
+  .hero .nameline { display: flex; align-items: baseline; gap: 16px; margin-top: 40px; flex-wrap: wrap; }
+  .hero .nameline .word { font-family: var(--arabic); font-size: 46px; font-weight: 800; color: var(--amber); }
+  .hero .nameline .gloss { font-family: var(--mono); font-size: 13px; color: #8a93ad; letter-spacing: 0.02em; }
+
+  /* ── Index sub-nav ────────────────────────────────────── */
+  .index-nav { border-bottom: 1px solid var(--n-200); background: rgba(247,244,238,0.9); padding: 13px 0; position: sticky; top: 66px; z-index: 40; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .index-nav-inner { display: flex; gap: 30px; font-size: 13px; font-weight: 500; color: var(--n-500); overflow-x: auto; scrollbar-width: none; }
+  .index-nav-inner::-webkit-scrollbar { display: none; }
+  .index-nav-inner a { white-space: nowrap; transition: color 200ms var(--ease); }
+  .index-nav-inner a:hover { color: var(--ink); }
+
+  /* ── Section scaffold ─────────────────────────────────── */
+  section { padding: 84px 0; scroll-margin-top: 124px; }
+  .sec-head { margin-bottom: 42px; max-width: 760px; }
+  .sec-head .num { font-family: var(--mono); font-size: 12px; color: var(--coral); letter-spacing: 0.12em; font-weight: 500; }
+  .sec-head h2 { font-family: var(--display); font-size: clamp(32px, 4.2vw, 54px); font-weight: 700; letter-spacing: -0.038em; line-height: 1.04; margin: 12px 0 8px; }
+  .sec-head .accent { width: 64px; height: 4px; border-radius: 999px; background: var(--dawn); margin: 18px 0 18px; }
+  .sec-head p { font-size: 18px; color: var(--n-600); line-height: 1.55; margin: 0; }
+
+  /* ── Logo grid ────────────────────────────────────────── */
+  .logo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 900px) { .logo-grid { grid-template-columns: 1fr; } }
+  .logo-cell { background: var(--surface); border: 1px solid var(--n-200); border-radius: 20px; padding: 48px; aspect-ratio: 1.4; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+  .logo-cell.midnight { background: var(--midnight); border-color: var(--midnight); color: var(--paper); }
+  .logo-cell.amber { background: var(--amber); border-color: var(--amber); color: var(--midnight); }
+  .logo-cell.indigo { background: var(--indigo); border-color: var(--indigo); color: var(--paper); }
+  .logo-cell .lg { display: flex; align-items: center; justify-content: center; flex: 1; }
+  .logo-cell .wm { font-size: 86px; }
+  .logo-cell .lbl { font-size: 11px; color: var(--n-500); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; position: absolute; top: 18px; left: 20px; }
+  .logo-cell.midnight .lbl, .logo-cell.indigo .lbl { color: #8a93ad; }
+  .logo-cell.amber .lbl { color: rgba(13,21,49,0.6); }
+  .logo-cell .meta { font-size: 11px; color: var(--n-500); font-family: var(--mono); position: absolute; bottom: 16px; right: 20px; }
+  .logo-cell.midnight .meta, .logo-cell.indigo .meta { color: #8a93ad; }
+  .logo-cell.amber .meta { color: rgba(13,21,49,0.6); }
+
+  /* ── Colour ───────────────────────────────────────────── */
+  .grouplabel { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--n-500); font-weight: 600; margin: 0 0 12px; }
+  .color-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 900px) { .color-grid { grid-template-columns: repeat(2, 1fr); } }
+  .color { border-radius: 16px; aspect-ratio: 1.25; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; position: relative; border: 1px solid rgba(0,0,0,0.05); }
+  .color .n { font-size: 14px; font-weight: 600; }
+  .color .h { font-family: var(--mono); font-size: 12px; opacity: 0.82; margin-top: 2px; }
+  .color .r { display: flex; justify-content: space-between; font-size: 11px; opacity: 0.72; font-family: var(--mono); }
+
+  /* ── Type ─────────────────────────────────────────────── */
+  .panel { background: var(--surface); border-radius: 20px; padding: 40px 48px; border: 1px solid var(--n-200); }
+  .type-row { display: grid; grid-template-columns: 150px 1fr; gap: 40px; padding: 28px 0; border-bottom: 1px solid var(--n-200); align-items: center; }
+  .type-row:last-child { border-bottom: 0; }
+  .type-row .label { font-size: 12px; color: var(--n-500); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+  .type-row .spec { font-family: var(--mono); font-size: 11px; color: var(--n-500); margin-top: 6px; }
+  @media (max-width: 700px) { .type-row { grid-template-columns: 1fr; gap: 12px; } }
+
+  /* ── Voice ────────────────────────────────────────────── */
+  .voice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 900px) { .voice-grid { grid-template-columns: 1fr; } }
+  .voice-card { background: var(--surface); border: 1px solid var(--n-200); border-radius: 20px; padding: 28px; }
+  .voice-card h4 { font-size: 15px; font-weight: 600; margin: 0 0 6px; font-family: var(--sans); letter-spacing: -0.01em; }
+  .voice-card h4 .plus { color: var(--teal); }
+  .voice-card h4 .minus { color: var(--n-400); text-decoration: line-through; }
+  .voice-card .ex { font-family: var(--sans); font-style: normal; font-weight: 500; font-size: 18.5px; line-height: 1.4; margin: 14px 0 0; color: var(--ink); }
+  .voice-card .ex.ar { font-family: var(--arabic); font-style: normal; font-weight: 700; font-size: 23px; }
+  .voice-card .ex.bad { color: var(--n-400); font-size: 17px; }
+  .voice-card .divx { height: 1px; background: var(--n-200); margin: 16px 0; }
+
+  /* ── Icons ────────────────────────────────────────────── */
+  .icon-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; }
+  @media (max-width: 900px) { .icon-grid { grid-template-columns: repeat(4, 1fr); } }
+  .icon-cell { background: var(--surface); border: 1px solid var(--n-200); border-radius: 14px; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--ink); }
+  .icon-cell span { font-size: 9.5px; letter-spacing: 0.04em; color: var(--n-400); text-transform: uppercase; font-weight: 500; }
+  /* Five daily prayers — dark cells, amber glyphs (the day's arc) */
+  .prayer-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 16px; }
+  @media (max-width: 760px) { .prayer-grid { grid-template-columns: repeat(2, 1fr); } }
+  .prayer-cell { background: var(--midnight); border-radius: 16px; padding: 24px 12px 18px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+  .prayer-cell svg { color: var(--amber); }
+  .prayer-cell .pn { font-size: 13px; font-weight: 600; color: var(--paper); letter-spacing: 0.01em; }
+  .prayer-cell .pa { font-family: var(--arabic); font-size: 19px; font-weight: 700; color: var(--amber); line-height: 1; }
+  .prayer-cell .pt { font-family: var(--mono); font-size: 10px; color: #8a93ad; letter-spacing: 0.05em; }
+
+  /* ── Motion ───────────────────────────────────────────── */
+  .motion-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 900px) { .motion-grid { grid-template-columns: 1fr; } }
+  .motion-card { background: var(--midnight); color: var(--paper); border-radius: 18px; padding: 24px; }
+  .motion-card .t { font-family: var(--mono); color: var(--amber); font-size: 12px; letter-spacing: 0.05em; }
+  .motion-card .n { font-size: 18px; font-weight: 600; font-family: var(--display); margin: 6px 0 8px; letter-spacing: -0.02em; }
+  .motion-card .d { font-size: 13px; color: #9aa3bd; line-height: 1.5; }
+
+  /* ── Rules ────────────────────────────────────────────── */
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 900px) { .rules { grid-template-columns: 1fr; } }
+  .rule { background: var(--surface); border-radius: 20px; padding: 32px; border: 1px solid var(--n-200); }
+  .rule h3 { font-size: 21px; margin: 0 0 18px; font-weight: 600; font-family: var(--display); letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+  .rule.do h3 { color: var(--teal); }
+  .rule.dont h3 { color: var(--danger); }
+  .rule ul { list-style: none; padding: 0; margin: 0; }
+  .rule li { padding: 13px 0; border-top: 1px solid var(--n-200); font-size: 15px; display: flex; gap: 11px; line-height: 1.5; }
+  .rule li:first-child { border-top: 0; padding-top: 0; }
+  .rule li svg { flex-shrink: 0; margin-top: 3px; }
+
+  /* ── Grid / spacing demo ──────────────────────────────── */
+  .grid-block { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+  @media (max-width: 900px) { .grid-block { grid-template-columns: 1fr; } }
+  .grid-demo { background: var(--surface); border: 1px solid var(--n-200); border-radius: 16px; padding: 20px; background-image: linear-gradient(rgba(244,165,42,0.13) 1px, transparent 1px), linear-gradient(90deg, rgba(244,165,42,0.13) 1px, transparent 1px); background-size: 8px 8px; aspect-ratio: 1.5; display: flex; align-items: center; justify-content: center; }
+  .grid-demo .block { background: var(--midnight); color: var(--paper); padding: 18px 24px; border-radius: 10px; font-weight: 500; font-size: 14px; }
+
+  /* ── Signature: The Rise (interactive) ────────────────── */
+  .rise-stage { position: relative; height: 220px; border-radius: 18px; overflow: hidden; background: var(--midnight); display: flex; align-items: center; justify-content: center; }
+  .rise-stage .sky { position: absolute; inset: 0; background: var(--dawn); opacity: 0; transition: opacity 1100ms var(--ease); }
+  .rise-stage .horizon { position: absolute; left: 0; right: 0; bottom: 64px; height: 2px; background: rgba(255,255,255,0.4); z-index: 3; }
+  .rise-stage .sun-disc { position: absolute; left: 50%; bottom: 18px; width: 84px; height: 84px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #FFE6A8, var(--amber)); translate: -50% 96px; opacity: 0; transition: translate 1100ms var(--spring), opacity 700ms var(--ease); z-index: 2; box-shadow: 0 0 60px rgba(244,165,42,0.6); }
+  .rise-stage .alarm { position: relative; z-index: 4; width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--amber); display: flex; align-items: center; justify-content: center; color: var(--amber); background: rgba(244,165,42,0.08); animation: ring 1s infinite var(--ease); }
+  @keyframes ring { 0%,100% { box-shadow: 0 0 0 0 rgba(244,165,42,0.5); } 50% { box-shadow: 0 0 0 16px rgba(244,165,42,0); } }
+  .rise-stage .greet { position: relative; z-index: 4; text-align: center; opacity: 0; transition: opacity 700ms var(--ease) 500ms; }
+  .rise-stage .greet .g1 { font-family: var(--display); font-weight: 700; font-size: 26px; color: var(--midnight); letter-spacing: -0.02em; }
+  .rise-stage .greet .g2 { font-family: var(--arabic); font-size: 34px; font-weight: 800; color: var(--midnight); margin-top: 2px; }
+  .rise-stage.risen .sky { opacity: 1; }
+  .rise-stage.risen .sun-disc { translate: -50% 0; opacity: 1; }
+  .rise-stage.risen .alarm { display: none; }
+  .rise-stage.risen .greet { opacity: 1; }
+  .rise-stage.risen .horizon { background: rgba(13,21,49,0.25); }
+
+  /* ── Range / lockups ──────────────────────────────────── */
+  .range-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .range-two { grid-template-columns: 1fr; } }
+  .range-card { border-radius: 24px; padding: 44px; display: flex; flex-direction: column; min-height: 440px; position: relative; overflow: hidden; }
+  .range-card.light { background: var(--surface); border: 1px solid var(--n-200); }
+  .range-card.dark { background: var(--midnight); color: var(--paper); border: 1px solid var(--midnight); }
+  .range-card.dark::before { content: ""; position: absolute; top: -130px; right: -130px; width: 320px; height: 320px; background: radial-gradient(circle, rgba(244,165,42,0.22), transparent 64%); pointer-events: none; }
+  .price { font-family: var(--display); font-size: 30px; font-weight: 700; letter-spacing: -0.025em; margin-top: 4px; }
+  .price small { font-size: 13px; color: var(--n-500); font-weight: 500; font-family: var(--sans); }
+  .range-card.dark .price small { color: #8a93ad; }
+  .chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; }
+
+  footer { background: var(--midnight); color: #8a93ad; padding: 44px 0; font-size: 13px; }
+  footer .wm { font-size: 30px; color: var(--paper); margin-bottom: 14px; }
+  footer a { color: var(--amber); }
+
+  /* ── Print / PDF export ───────────────────────────────────
+     Faithful PDF of the guide: keep every background & gradient,
+     un-stick the bars, and never split a component across a page. ── */
+  @media print {
+    @page { size: 1280px 1810px; margin: 0; }
+    html, body { background: var(--paper); }
+    *, *::before, *::after { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .nav { position: static; background: var(--midnight); }
+    .index-nav { position: static; background: var(--paper); }
+    #riseReset, .nav-links, .nav .btn { display: none !important; }
+    .logo-cell, .color, .voice-card, .rule, .motion-card, .range-card,
+    .icon-cell, .panel, .grid-demo, .rise-stage, .type-row, table, tr,
+    .sec-head, .range-two, .grid-block { break-inside: avoid; }
+    section, header.hero { break-inside: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══════════════════════════════════════════════════ -->
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="wm" aria-label="NOD"><span>N</span><span class="sun" aria-hidden="true"></span><span>D</span></a>
+    <div class="nav-links">
+      <a href="#logo">Logo</a>
+      <a href="#colour">Colour</a>
+      <a href="#type">Type</a>
+      <a href="#voice">Voice</a>
+      <a href="#motion">Motion</a>
+      <a href="#range">The Range</a>
+    </div>
+    <a href="#kit" class="btn btn-amber" style="padding:9px 18px; font-size:14px;">Brand kit</a>
+  </div>
+</nav>
+
+<!-- ══ HERO ═════════════════════════════════════════════════ -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--gold);">NOD Brand System · v1.0 · 2026</span>
+    <h1>An identity built to make you&nbsp;<em>get up.</em></h1>
+    <p>NOD is a discipline-and-faith brand that happens to make a device — the alarm you can't kill from under the covers. This is the system behind the name: the one Darija command a foreign brand can't own. Every colour, letter and motion here serves a single promise — <b style="color:#e7ebf5;">win the first decision of the day</b>.</p>
+    <div class="meta">
+      <span class="pill">Morocco</span>
+      <span class="pill">Hardware + App</span>
+      <span class="pill">D2C / COD</span>
+      <span class="pill">Sleep · wake &amp; focus</span>
+    </div>
+    <div class="nameline">
+      <span class="word">نوض</span>
+      <span class="gloss">/ nūḍ / — Darija, imperative: <b style="color:#cfd5e6;">"get up."</b> The word a Moroccan mother shouts to wake her kids.</span>
+    </div>
+  </div>
+</header>
+
+<!-- ══ INDEX ════════════════════════════════════════════════ -->
+<div class="index-nav">
+  <div class="wrap index-nav-inner">
+    <a href="#logo">01. Logo</a>
+    <a href="#colour">02. Colour</a>
+    <a href="#type">03. Typography</a>
+    <a href="#voice">04. Voice</a>
+    <a href="#icons">05. Iconography</a>
+    <a href="#grid">06. Grid &amp; spacing</a>
+    <a href="#motion">07. Motion</a>
+    <a href="#rules">08. Rules</a>
+    <a href="#range">09. The Range</a>
+  </div>
+</div>
+
+<!-- ══ 01 · LOGO ════════════════════════════════════════════ -->
+<section id="logo" style="background: var(--paper);">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">01 · VISUAL IDENTITY</div>
+      <h2>The mark.</h2>
+      <div class="accent"></div>
+      <p>A bold geometric wordmark in Sora, where the <b>O rises as a sun over a horizon</b> — dawn turned into a letter. نوض rides alongside for local-first surfaces. No alarm-clock cliché, no gadget. One syllable does the work of a tagline; the mark just lets the light in.</p>
+    </div>
+
+    <div class="logo-grid">
+      <!-- Primary -->
+      <div class="logo-cell">
+        <div class="lbl">Primary</div>
+        <div class="lg"><div class="wm" style="color:var(--ink);"><span>N</span><span class="sun"></span><span>D</span></div></div>
+        <div class="meta">Ink + Amber sun</div>
+      </div>
+      <!-- Inverse -->
+      <div class="logo-cell midnight">
+        <div class="lbl">Inverse</div>
+        <div class="lg"><div class="wm" style="color:var(--paper);"><span>N</span><span class="sun"></span><span>D</span></div></div>
+        <div class="meta">Midnight #0D1531</div>
+      </div>
+      <!-- Amber field -->
+      <div class="logo-cell amber">
+        <div class="lbl">Solid · amber</div>
+        <div class="lg"><div class="wm mono-sun" style="color:var(--midnight);"><span>N</span><span class="sun"></span><span>D</span></div></div>
+        <div class="meta">Mono on Amber</div>
+      </div>
+      <!-- Mark / app icon -->
+      <div class="logo-cell">
+        <div class="lbl">The sun · app icon</div>
+        <div class="lg">
+          <div style="width:118px; height:118px; background:var(--midnight); border-radius:28px; display:flex; align-items:center; justify-content:center;">
+            <svg width="74" height="74" viewBox="0 0 100 100" aria-hidden="true">
+              <line x1="20" y1="62" x2="80" y2="62" stroke="#F4A52A" stroke-width="6" stroke-linecap="round"/>
+              <path d="M30 62a20 20 0 0 1 40 0" fill="none" stroke="#F4A52A" stroke-width="6"/>
+              <g stroke="#F4A52A" stroke-width="5" stroke-linecap="round">
+                <line x1="50" y1="20" x2="50" y2="30"/>
+                <line x1="27" y1="29" x2="33" y2="35"/>
+                <line x1="73" y1="29" x2="67" y2="35"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="meta">Radius 28px</div>
+      </div>
+      <!-- Favicon -->
+      <div class="logo-cell indigo">
+        <div class="lbl">Favicon · 16px min</div>
+        <div class="lg">
+          <div style="width:64px; height:64px; background:var(--midnight); border-radius:14px; display:flex; align-items:center; justify-content:center;">
+            <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true">
+              <line x1="22" y1="62" x2="78" y2="62" stroke="#F4A52A" stroke-width="7" stroke-linecap="round"/>
+              <path d="M32 62a18 18 0 0 1 36 0" fill="none" stroke="#F4A52A" stroke-width="7"/>
+            </svg>
+          </div>
+        </div>
+        <div class="meta">Sun only</div>
+      </div>
+      <!-- Arabic lockup -->
+      <div class="logo-cell midnight">
+        <div class="lbl" style="color:var(--amber);">Arabic lockup</div>
+        <div class="lg"><div class="ar" style="font-size:84px; font-weight:900; color:var(--amber); line-height:1;">نوض</div></div>
+        <div class="meta">Cairo · 900</div>
+      </div>
+    </div>
+
+    <!-- Construction -->
+    <div style="margin-top: 56px; background: var(--surface); border: 1px solid var(--n-200); border-radius: 20px; padding: 40px 48px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom: 28px; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <div style="font-family: var(--mono); font-size: 12px; color: var(--n-500); letter-spacing: 0.1em;">CONSTRUCTION</div>
+          <h3 style="font-family:var(--display); font-size: 22px; margin: 6px 0 0; font-weight: 700; letter-spacing:-0.02em;">The sun on the horizon</h3>
+        </div>
+        <div style="font-size: 13px; color: var(--n-500);">x = stroke weight of the horizon</div>
+      </div>
+      <svg viewBox="0 0 900 260" style="width:100%;">
+        <!-- clear-space box -->
+        <g stroke="#D2CABA" stroke-width="1" stroke-dasharray="3 3">
+          <rect x="60" y="40" width="780" height="180" fill="none"/>
+        </g>
+        <!-- guides -->
+        <g stroke="#F4A52A" stroke-dasharray="2 5" opacity="0.55">
+          <line x1="60" y1="170" x2="840" y2="170"/>
+          <line x1="150" y1="20" x2="150" y2="240"/>
+          <line x1="750" y1="20" x2="750" y2="240"/>
+        </g>
+        <!-- wordmark N _ D -->
+        <text x="150" y="190" font-family="Sora" font-weight="800" font-size="150" fill="#131C38" letter-spacing="-6">N</text>
+        <text x="640" y="190" font-family="Sora" font-weight="800" font-size="150" fill="#131C38" letter-spacing="-6">D</text>
+        <!-- the sun-O -->
+        <g>
+          <circle cx="450" cy="135" r="58" fill="none" stroke="#F4A52A" stroke-width="20"/>
+          <clipPath id="oclip"><circle cx="450" cy="135" r="48"/></clipPath>
+          <g clip-path="url(#oclip)">
+            <rect x="402" y="158" width="96" height="40" fill="#F4A52A"/>
+          </g>
+          <line x1="378" y1="156" x2="522" y2="156" stroke="#F4A52A" stroke-width="9" stroke-linecap="round"/>
+          <g stroke="#F4A52A" stroke-width="7" stroke-linecap="round">
+            <line x1="450" y1="48" x2="450" y2="64"/>
+            <line x1="396" y1="62" x2="406" y2="74"/>
+            <line x1="504" y1="62" x2="494" y2="74"/>
+          </g>
+        </g>
+        <text x="450" y="246" text-anchor="middle" font-family="JetBrains Mono" font-size="13" fill="#726A5E">horizon line</text>
+      </svg>
+      <div style="margin-top: 16px; color: var(--n-600); font-size: 14px; line-height: 1.6;">Always preserve clear space equal to the height of the letter "N" around the lockup. Never set the wordmark on a background that drops the amber sun below a 4.5:1 contrast ratio — on amber or pale surfaces, switch the whole mark to monochrome midnight.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 02 · COLOUR ══════════════════════════════════════════ -->
+<section id="colour" style="background: var(--surface);">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">02 · PALETTE</div>
+      <h2>Midnight to sunrise.</h2>
+      <div class="accent"></div>
+      <p>Our palette is a time of day. Deep midnight indigo giving way to amber, coral and gold — the minute before dawn becoming first light. A measured nod to Majorelle blue keeps it Moroccan-but-global, never folkloric. Midnight grounds; amber leads; the rest support.</p>
+    </div>
+
+    <div class="grouplabel">FOUNDATION · THE NIGHT BEFORE DAWN</div>
+    <div class="color-grid">
+      <div class="color" style="background:#0D1531; color:#fff;">
+        <div><div class="n">Midnight</div><div class="h">#0D1531</div></div>
+        <div class="r"><span>PRIMARY DARK</span><span>AAA</span></div>
+      </div>
+      <div class="color" style="background:#172143; color:#fff;">
+        <div><div class="n">Indigo</div><div class="h">#172143</div></div>
+        <div class="r"><span>DARK SECTIONS</span><span>AAA</span></div>
+      </div>
+      <div class="color" style="background:#131C38; color:#fff;">
+        <div><div class="n">Ink</div><div class="h">#131C38</div></div>
+        <div class="r"><span>TEXT ON LIGHT</span><span>AAA</span></div>
+      </div>
+      <div class="color" style="background:#2A375A; color:#fff;">
+        <div><div class="n">Indigo Line</div><div class="h">#2A375A</div></div>
+        <div class="r"><span>HAIRLINES / DARK</span></div>
+      </div>
+    </div>
+
+    <div class="grouplabel" style="margin-top:40px;">SUNRISE · THE SIGNATURE</div>
+    <div class="color-grid">
+      <div class="color" style="background:#F4A52A; color:#0D1531;">
+        <div><div class="n">Amber</div><div class="h">#F4A52A</div></div>
+        <div class="r"><span>PRIMARY ACCENT · THE SUN</span></div>
+      </div>
+      <div class="color" style="background:#EF6A41; color:#fff;">
+        <div><div class="n">Coral</div><div class="h">#EF6A41</div></div>
+        <div class="r"><span>SECONDARY WARM</span></div>
+      </div>
+      <div class="color" style="background:#F8C95C; color:#5a4205;">
+        <div><div class="n">Gold</div><div class="h">#F8C95C</div></div>
+        <div class="r"><span>FIRST LIGHT / HL</span></div>
+      </div>
+      <div class="color" style="background:var(--dawn); color:#0D1531;">
+        <div><div class="n">Dawn gradient</div><div class="h">gold → amber → coral</div></div>
+        <div class="r"><span>SIGNATURE · USE ≤1 PER VIEW</span></div>
+      </div>
+    </div>
+
+    <div class="grouplabel" style="margin-top:40px;">COOL · A NOD TO MAJORELLE</div>
+    <div class="color-grid">
+      <div class="color" style="background:#3B57D6; color:#fff;">
+        <div><div class="n">Majorelle</div><div class="h">#3B57D6</div></div>
+        <div class="r"><span>COOL ACCENT / DATA</span><span>AA</span></div>
+      </div>
+      <div class="color" style="background:#1FA98C; color:#fff;">
+        <div><div class="n">Teal</div><div class="h">#1FA98C</div></div>
+        <div class="r"><span>SUPPORT / SUCCESS</span><span>AA</span></div>
+      </div>
+      <div class="color" style="background:#F7F4EE; color:var(--ink); border-color:var(--n-200);">
+        <div><div class="n">Paper</div><div class="h">#F7F4EE</div></div>
+        <div class="r"><span>MAIN SURFACE</span></div>
+      </div>
+      <div class="color" style="background:#EFEAE0; color:var(--ink); border-color:var(--n-200);">
+        <div><div class="n">Paper Soft</div><div class="h">#EFEAE0</div></div>
+        <div class="r"><span>ALT SECTIONS</span></div>
+      </div>
+    </div>
+
+    <div class="grouplabel" style="margin-top:40px;">SEMANTIC</div>
+    <div class="color-grid">
+      <div class="color" style="background:#1FA98C; color:#fff;"><div><div class="n">Success</div><div class="h">#1FA98C</div></div><div class="r"><span>STREAK KEPT</span></div></div>
+      <div class="color" style="background:#E4A427; color:#fff;"><div><div class="n">Warning</div><div class="h">#E4A427</div></div></div>
+      <div class="color" style="background:#E2533A; color:#fff;"><div><div class="n">Danger</div><div class="h">#E2533A</div></div></div>
+      <div class="color" style="background:#3B57D6; color:#fff;"><div><div class="n">Info</div><div class="h">#3B57D6</div></div></div>
+    </div>
+
+    <div style="background: var(--midnight); border-radius: 14px; padding: 24px 28px; margin-top: 24px; color: #fff; font-size: 14px; line-height: 1.6;">
+      <div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); font-weight: 600; margin-bottom: 8px;">Usage rule · the dawn</div>
+      The <b>dawn gradient</b> is the one place colour moves — reserve it for the hero glow, the short rule under section titles, and the alarm-to-sunrise moment. <b>Amber</b> leads every surface; keep one warm accent per view. Never run the gradient or amber behind long body text — light belongs in the sky, not under the words.
+    </div>
+
+    <div class="grouplabel" style="margin-top:40px;">NEUTRAL SCALE · WARM</div>
+    <div style="display: grid; grid-template-columns: repeat(9, 1fr); gap: 2px; border-radius: 12px; overflow: hidden;">
+      <div style="background:#FAF8F4; padding:18px 10px; font-family:var(--mono); font-size:11px;">50</div>
+      <div style="background:#F1ECE2; padding:18px 10px; font-family:var(--mono); font-size:11px;">100</div>
+      <div style="background:#E5DFD3; padding:18px 10px; font-family:var(--mono); font-size:11px;">200</div>
+      <div style="background:#D2CABA; padding:18px 10px; font-family:var(--mono); font-size:11px;">300</div>
+      <div style="background:#A69E8E; padding:18px 10px; font-family:var(--mono); font-size:11px; color:#fff;">400</div>
+      <div style="background:#726A5E; padding:18px 10px; font-family:var(--mono); font-size:11px; color:#fff;">500</div>
+      <div style="background:#4C4639; padding:18px 10px; font-family:var(--mono); font-size:11px; color:#fff;">600</div>
+      <div style="background:#2D2A22; padding:18px 10px; font-family:var(--mono); font-size:11px; color:#fff;">700</div>
+      <div style="background:#1A1813; padding:18px 10px; font-family:var(--mono); font-size:11px; color:#fff;">800</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 03 · TYPOGRAPHY ══════════════════════════════════════ -->
+<section id="type" style="background: var(--paper-soft);">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">03 · TYPOGRAPHY</div>
+      <h2>One command. Four faces.</h2>
+      <div class="accent"></div>
+      <p>Sora carries the confident, geometric voice of the name — its circular O is the sun. Inter keeps body copy calm and legible. Cairo gives نوض and the Adhan a bold, modern presence in Arabic. JetBrains Mono is for times, prayer-times, prices and data. All sans — clean and professional; colour, not a serif, carries the feeling.</p>
+    </div>
+
+    <div class="panel">
+      <div class="type-row">
+        <div><div class="label">Display</div><div class="spec">Sora 800 · −0.045em</div></div>
+        <div style="font-family:var(--display); font-size: clamp(40px, 6vw, 84px); font-weight: 800; letter-spacing: -0.045em; line-height: 0.95;">Get up.</div>
+      </div>
+      <div class="type-row">
+        <div><div class="label">Accent</div><div class="spec">Sora · amber, never italic</div></div>
+        <div style="font-family:var(--display); font-weight: 700; font-size: clamp(28px, 4.4vw, 52px); letter-spacing: -0.035em; line-height: 1.02; color:var(--ink);">win the first <em style="font-style:normal; color:var(--amber);">decision</em> of the day</div>
+      </div>
+      <div class="type-row">
+        <div><div class="label">Heading</div><div class="spec">Sora 600 · −0.03em</div></div>
+        <div style="font-family:var(--display); font-size: clamp(22px, 3vw, 40px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1;">The alarm you can't kill from bed.</div>
+      </div>
+      <div class="type-row">
+        <div><div class="label">Body</div><div class="spec">Inter 400 · 16/26</div></div>
+        <div style="font-size: 17px; line-height: 1.6; color: var(--n-700); max-width: 540px;">Set it, walk away, and place the dock where you have to get up to reach it. When the alarm fires, the only way to stop it is to rise and tap. No snooze loop. No swiping it away from under the covers.</div>
+      </div>
+      <div class="type-row">
+        <div><div class="label">Arabic</div><div class="spec">Cairo 700 · bold &amp; modern</div></div>
+        <div class="ar" style="font-size: 44px; font-weight: 700; line-height: 1.4; color:var(--ink);">صلّي الفجر فوقتو</div>
+      </div>
+      <div class="type-row">
+        <div><div class="label">Mono · data</div><div class="spec">JetBrains Mono · tnum</div></div>
+        <div class="mono" style="font-size: 26px; font-weight: 500; color:var(--ink);">05:14 Fajr · 249 MAD</div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px;">
+      <div style="background: var(--surface); border: 1px solid var(--n-200); border-radius: 16px; padding: 24px;">
+        <div style="font-size: 12px; color: var(--n-500); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;">SCALE</div>
+        <div style="margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-family: var(--mono); font-size: 12.5px;">
+          <div style="padding:6px 0; border-bottom:1px solid var(--n-100);">Display 1</div><div style="padding:6px 0; border-bottom:1px solid var(--n-100); color:var(--n-500);">104 / 100 / −0.045</div>
+          <div style="padding:6px 0; border-bottom:1px solid var(--n-100);">Display 2</div><div style="padding:6px 0; border-bottom:1px solid var(--n-100); color:var(--n-500);">72 / 72 / −0.04</div>
+          <div style="padding:6px 0; border-bottom:1px solid var(--n-100);">H1</div><div style="padding:6px 0; border-bottom:1px solid var(--n-100); color:var(--n-500);">40 / 44 / −0.03</div>
+          <div style="padding:6px 0; border-bottom:1px solid var(--n-100);">H2</div><div style="padding:6px 0; border-bottom:1px solid var(--n-100); color:var(--n-500);">28 / 32 / −0.025</div>
+          <div style="padding:6px 0; border-bottom:1px solid var(--n-100);">Body</div><div style="padding:6px 0; border-bottom:1px solid var(--n-100); color:var(--n-500);">16 / 26 / 0</div>
+          <div style="padding:6px 0;">Caption</div><div style="padding:6px 0; color:var(--n-500);">12 / 18 / 0.04</div>
+        </div>
+      </div>
+      <div style="background: var(--surface); border: 1px solid var(--n-200); border-radius: 16px; padding: 24px;">
+        <div style="font-size: 12px; color: var(--n-500); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;">RULES</div>
+        <ul style="list-style: none; padding: 0; margin: 14px 0 0; font-size: 14px; color: var(--n-700); line-height: 1.6;">
+          <li style="padding:6px 0; border-bottom:1px solid var(--n-100);">Sora 800 is a spotlight — one line, never a paragraph.</li>
+          <li style="padding:6px 0; border-bottom:1px solid var(--n-100);">Amber — not italics — carries emphasis. Colour is the accent.</li>
+          <li style="padding:6px 0; border-bottom:1px solid var(--n-100);">Arabic leads on local surfaces — never mirrored Latin.</li>
+          <li style="padding:6px 0; border-bottom:1px solid var(--n-100);">Arabic = +15% line-height vs Latin.</li>
+          <li style="padding:6px 0;">Mono only for times, prayer-times, prices &amp; data.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 04 · VOICE ═══════════════════════════════════════════ -->
+<section id="voice" style="background: var(--surface);">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">04 · VOICE &amp; TONE</div>
+      <h2>A command, kindly.</h2>
+      <div class="accent"></div>
+      <p>NOD speaks like the friend who's already up. Short. Warm. A little funny. Never preachy about faith, never naggy about discipline. The product is the drama — the words just point at it. We sell a result and an identity, not a component.</p>
+    </div>
+
+    <div class="voice-grid">
+      <div class="voice-card">
+        <h4>We're a <span class="plus">command</span>, not a <span class="minus">suggestion</span></h4>
+        <div class="ex ar">نوض. ماشي غير سدّ المنبّه.</div>
+        <div class="divx"></div>
+        <div class="ex bad">Maybe try waking up a bit earlier?</div>
+      </div>
+      <div class="voice-card">
+        <h4>We're <span class="plus">faith-respectful</span>, not <span class="minus">gimmicky</span></h4>
+        <div class="ex ar">صلّي الفجر فوقتو.</div>
+        <div class="divx"></div>
+        <div class="ex bad">Never miss a prayer again with our app!! 🙏</div>
+      </div>
+      <div class="voice-card">
+        <h4>We're <span class="plus">plain</span>, not <span class="minus">hypey</span></h4>
+        <div class="ex">The alarm you can't kill from bed.</div>
+        <div class="divx"></div>
+        <div class="ex bad">The world's #1 revolutionary smart-alarm!</div>
+      </div>
+      <div class="voice-card">
+        <h4>We're <span class="plus">Moroccan</span>, not <span class="minus">folkloric</span></h4>
+        <div class="ex">Darija first. Because that's how we actually talk.</div>
+        <div class="divx"></div>
+        <div class="ex bad">Wake up like a sultan in your riad! 🕌🐫</div>
+      </div>
+      <div class="voice-card">
+        <h4>We're <span class="plus">honest</span>, not <span class="minus">boastful</span></h4>
+        <div class="ex">It's a tag and an app. The magic is that you have to get up.</div>
+        <div class="divx"></div>
+        <div class="ex bad">Patented breakthrough sleep technology.</div>
+      </div>
+      <div class="voice-card">
+        <h4>We're <span class="plus">warm</span>, not <span class="minus">soft</span></h4>
+        <div class="ex">Your feet on the floor, every morning.</div>
+        <div class="divx"></div>
+        <div class="ex bad">You've got this, sleepyhead 😴 don't be too hard on yourself</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 05 · ICONOGRAPHY ═════════════════════════════════════ -->
+<section id="icons" style="background: var(--paper);">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">05 · ICONOGRAPHY</div>
+      <h2>Outline. 1.75px. Calm.</h2>
+      <div class="accent"></div>
+      <p>One family, one weight, a 24×24 grid with rounded joins — like the sun. Icons are punctuation, never the headline. The set leans into the product's own world: dawn, the tap, the dock, the streak — and a dedicated set for the five daily prayers the brand is built around.</p>
+    </div>
+
+    <div class="icon-grid">
+      <div class="icon-cell"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="18" x2="21" y2="18"/><path d="M6 18a6 6 0 0 1 12 0"/><line x1="12" y1="3" x2="12" y2="6"/><line x1="4.5" y1="7.5" x2="6.2" y2="9.2"/><line x1="19.5" y1="7.5" x2="17.8" y2="9.2"/></svg><span>Sunrise</span></div>
+      <div class="icon-cell"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Alarm</span></div>
+      <div class="icon-cell"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Night</span></div>
+      <div class="icon-cell"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 6h2"/><circle cx="12" cy="17" r="1.6"/></svg><span>Tap</span></div>
+      <div class="icon-cell"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8a10 10 0 0 1 14 0"/><path d="M8 11.5a6 6 0 0 1 8 0"/><path d="M11 15a2 2 0 0 1 2 0"/></svg><span>NFC</span></div>
+      <div class="icon-cell"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 21v.01M17 21h.01M21 17h.01"/></svg><span>QR</span></div>
+      <div class="icon-cell"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg><span>Gym</span></div>
+      <div class="icon-cell"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a2 2 0 0 1 2-2h11a3 3 0 0 1 3 3v5M3 14h18M3 18v2M21 18v2"/></svg><span>Bed</span></div>
+      <div class="icon-cell"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3 3 5 3 8a3 3 0 0 1-6 0c0-1 .5-2 1-3"/><path d="M7 14a5 5 0 0 0 10 0"/></svg><span>Streak</span></div>
+      <div class="icon-cell"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Clock</span></div>
+      <div class="icon-cell"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6"/><path d="M9 6v6M6.5 7v4M11.5 7v4M9 17v4M5 21h8"/></svg><span>Dock</span></div>
+      <div class="icon-cell"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Focus</span></div>
+      <div class="icon-cell"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span>Adhan</span></div>
+      <div class="icon-cell"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/><path d="M8.5 14l2 2 4-4"/></svg><span>Calendar</span></div>
+      <div class="icon-cell"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V11a9 9 0 0 1 18 0v10M3 16h4M17 16h4M9 21v-4a3 3 0 0 1 6 0v4"/></svg><span>Mosque</span></div>
+      <div class="icon-cell"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V6a3 3 0 0 1 6 0v5M7 11h10l1 9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M12 15v3"/></svg><span>Wake</span></div>
+    </div>
+
+    <!-- The five daily prayers -->
+    <div style="margin-top: 34px;">
+      <div class="grouplabel" style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">SALAWĀT · THE FIVE DAILY PRAYERS <span class="ar" style="color:var(--amber); font-weight:700; font-size:14px;">الصلوات الخمس</span></div>
+      <div class="prayer-grid">
+        <div class="prayer-cell">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="18" x2="21" y2="18"/><path d="M7.5 18a4.5 4.5 0 0 1 9 0"/><line x1="12" y1="4" x2="12" y2="6.5"/><line x1="5.5" y1="8.5" x2="7.2" y2="10.2"/><line x1="18.5" y1="8.5" x2="16.8" y2="10.2"/></svg>
+          <div class="pn">Fajr</div><div class="pa ar">الفجر</div><div class="pt">dawn</div>
+        </div>
+        <div class="prayer-cell">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.6"/><line x1="12" y1="2.5" x2="12" y2="4.8"/><line x1="12" y1="19.2" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="4.8" y2="12"/><line x1="19.2" y1="12" x2="21.5" y2="12"/><line x1="5.6" y1="5.6" x2="7.2" y2="7.2"/><line x1="16.8" y1="16.8" x2="18.4" y2="18.4"/><line x1="5.6" y1="18.4" x2="7.2" y2="16.8"/><line x1="16.8" y1="7.2" x2="18.4" y2="5.6"/></svg>
+          <div class="pn">Dhuhr</div><div class="pa ar">الظهر</div><div class="pt">noon</div>
+        </div>
+        <div class="prayer-cell">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="20" x2="21" y2="20"/><circle cx="14.5" cy="11" r="3.3"/><line x1="14.5" y1="4" x2="14.5" y2="6"/><line x1="20.6" y1="8" x2="19.1" y2="9.2"/><line x1="9.2" y1="8.4" x2="10.6" y2="9.7"/><line x1="21" y1="14.6" x2="19.2" y2="13.9"/></svg>
+          <div class="pn">Asr</div><div class="pa ar">العصر</div><div class="pt">afternoon</div>
+        </div>
+        <div class="prayer-cell">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="15.5" x2="21" y2="15.5"/><path d="M7.5 15.5a4.5 4.5 0 0 1 9 0"/><polyline points="9 19.5 12 22 15 19.5"/></svg>
+          <div class="pn">Maghrib</div><div class="pa ar">المغرب</div><div class="pt">sunset</div>
+        </div>
+        <div class="prayer-cell">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M17.4 5.1v2.6M16.1 6.4h2.6"/></svg>
+          <div class="pn">Isha</div><div class="pa ar">العشاء</div><div class="pt">night</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 06 · GRID & SPACING ══════════════════════════════════ -->
+<section id="grid" style="background: var(--surface);">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">06 · GRID &amp; SPACING</div>
+      <h2>8px. Everywhere.</h2>
+      <div class="accent"></div>
+      <p>One 8-pixel grid. Radii follow a geometric ramp. Space is never an accident — it's the calm that makes the amber land.</p>
+    </div>
+
+    <div class="grid-block">
+      <div>
+        <h3 style="font-family:var(--display); font-size: 22px; font-weight: 600; margin: 0 0 14px; letter-spacing: -0.02em;">The 8px system</h3>
+        <p style="color: var(--n-600); font-size: 16px; line-height: 1.6;">All padding, margins and gaps are multiples of 8: 8, 16, 24, 32, 40, 48, 64, 80, 96, 128. Exceptions are forbidden except for optical corrections in type.</p>
+        <div style="display: flex; gap: 18px; margin-top: 24px; flex-wrap: wrap; font-family: var(--mono); font-size: 13px; color: var(--n-600);">
+          <span><span style="display:inline-block; width:8px; height:24px; background:var(--amber); vertical-align:middle; margin-right:8px;"></span>8</span>
+          <span><span style="display:inline-block; width:16px; height:24px; background:var(--amber); vertical-align:middle; margin-right:8px;"></span>16</span>
+          <span><span style="display:inline-block; width:24px; height:24px; background:var(--amber); vertical-align:middle; margin-right:8px;"></span>24</span>
+          <span><span style="display:inline-block; width:32px; height:24px; background:var(--amber); vertical-align:middle; margin-right:8px;"></span>32</span>
+          <span><span style="display:inline-block; width:48px; height:24px; background:var(--amber); vertical-align:middle; margin-right:8px;"></span>48</span>
+          <span><span style="display:inline-block; width:64px; height:24px; background:var(--amber); vertical-align:middle; margin-right:8px;"></span>64</span>
+        </div>
+      </div>
+      <div class="grid-demo">
+        <div class="block">padding: 16px 24px</div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 32px;">
+      <div style="background: var(--paper-soft); border: 1px solid var(--n-200); aspect-ratio: 1; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 11px; color: var(--n-500);">sm · 6</div>
+      <div style="background: var(--paper-soft); border: 1px solid var(--n-200); aspect-ratio: 1; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 11px; color: var(--n-500);">md · 10</div>
+      <div style="background: var(--paper-soft); border: 1px solid var(--n-200); aspect-ratio: 1; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 11px; color: var(--n-500);">lg · 16</div>
+      <div style="background: var(--paper-soft); border: 1px solid var(--n-200); aspect-ratio: 1; border-radius: 24px; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 11px; color: var(--n-500);">xl · 24</div>
+      <div style="background: var(--paper-soft); border: 1px solid var(--n-200); aspect-ratio: 1; border-radius: 32px; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 11px; color: var(--n-500);">2xl · 32</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 07 · MOTION ══════════════════════════════════════════ -->
+<section id="motion" style="background: var(--paper);">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">07 · MOTION</div>
+      <h2>Everything rises.</h2>
+      <div class="accent"></div>
+      <p>Motion in NOD goes one way: up, into the light. Elements enter like a sun clearing the horizon — never falling, never bouncing for fun. The single exception is the alarm: it pulses until you tap.</p>
+    </div>
+
+    <div class="motion-grid">
+      <div class="motion-card">
+        <div class="t">DURATION · FAST</div>
+        <div class="n">150 ms</div>
+        <div class="d">State changes — hover, focus, press. Felt, not seen.</div>
+      </div>
+      <div class="motion-card">
+        <div class="t">DURATION · BASE</div>
+        <div class="n">320 ms</div>
+        <div class="d">Component entries — "the rise." The default for anything appearing.</div>
+      </div>
+      <div class="motion-card">
+        <div class="t">DURATION · LONG</div>
+        <div class="n">600 ms</div>
+        <div class="d">Page transitions, the sunrise orchestration. Never beyond.</div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px;">
+      <div class="motion-card" style="background: var(--indigo);">
+        <div class="t">EASE · THE CLIMB</div>
+        <div class="n mono" style="font-size: 15px; font-weight: 500;">cubic-bezier(0.22, 1, 0.36, 1)</div>
+        <div class="d">Default. A natural start, a decisive arrival — like reaching the top of a stair.</div>
+      </div>
+      <div class="motion-card" style="background: var(--indigo);">
+        <div class="t">EASE · THE CREST</div>
+        <div class="n mono" style="font-size: 15px; font-weight: 500;">cubic-bezier(0.34, 1.5, 0.5, 1)</div>
+        <div class="d">A single, confident overshoot for the sun cresting the horizon. Used sparingly.</div>
+      </div>
+    </div>
+
+    <!-- SIGNATURE -->
+    <div class="motion-card" style="margin-top: 14px;">
+      <div class="t">SIGNATURE · THE RISE — نوض</div>
+      <div class="n mono" style="font-size: 15px; font-weight: 500;">tap → dismiss → sunrise</div>
+      <div class="d" style="margin-bottom: 18px;">The brand's one true motion. An alarm pulses; you tap to dismiss it; the screen doesn't just go quiet — it <b style="color:#cfd5e6;">dawns</b>. The sun rises over the horizon and the day greets you. It's the product promise rendered as a single animation, and it lives everywhere a NOD interaction completes. Tap below.</div>
+      <div class="rise-stage" id="riseStage">
+        <button class="alarm" id="riseBtn" aria-label="Tap to dismiss the alarm and rise">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        </button>
+        <div class="sky"></div>
+        <div class="horizon"></div>
+        <div class="sun-disc"></div>
+        <div class="greet"><div class="g1">Good morning.</div><div class="g2 ar">نوض</div></div>
+      </div>
+      <button id="riseReset" class="btn" style="margin-top:14px; background:rgba(255,255,255,0.08); color:#cfd5e6; font-size:13px; padding:8px 16px; display:none;">Reset</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 08 · RULES ═══════════════════════════════════════════ -->
+<section id="rules" style="background: var(--surface);">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">08 · ABSOLUTE RULES</div>
+      <h2>The NOD laws.</h2>
+      <div class="accent"></div>
+      <p>Pin these in every studio, agency and freelance brief. Faith and discipline are the heart of this brand — treat them with care. Breaking a law requires a real conversation.</p>
+    </div>
+
+    <div class="rules">
+      <div class="rule do">
+        <h3>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+          Always
+        </h3>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Lead with amber — one warm accent per surface.</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Put Darija first on local surfaces; treat Arabic as RTL-native.</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Handle Fajr &amp; the Adhan with genuine respect — a default, never a gimmick.</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Let the product be the hero of the shot — real Moroccan rooms, natural dawn light.</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Keep motion rising — things enter from below, into the light.</li>
+        </ul>
+      </div>
+      <div class="rule dont">
+        <h3>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M4.93 4.93l14.14 14.14"/></svg>
+          Never
+        </h3>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M6 6l12 12"/></svg>No tajine, lantern, camel or riad clichés. Moroccan, not folkloric.</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M6 6l12 12"/></svg>No emoji in titles — no "😴", "⏰" or "🔥".</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M6 6l12 12"/></svg>No guilt- or fear-based faith messaging. Invite, never shame.</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M6 6l12 12"/></svg>No gradient or amber behind body text. Light stays in the sky.</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M6 6l12 12"/></svg>No bold-everything. Sora 800 is a spotlight, not the whole room.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 09 · THE RANGE ═══════════════════════════════════════ -->
+<section id="range" style="background: var(--paper);">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">09 · THE RANGE</div>
+      <h2>One promise, four shapes.</h2>
+      <div class="accent"></div>
+      <p>The name is the constant; the range just changes how many people it gets out of bed. Core stays free with the dock — NOD+ is the only place the brand earns a recurring line. Pricing is tuned to Moroccan incomes, roughly half of the foreign incumbents.</p>
+    </div>
+
+    <div class="range-two">
+      <!-- NOD Single -->
+      <div class="range-card light">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--n-500); font-weight: 600;">The core</div>
+          <span class="chip" style="background: rgba(244,165,42,0.16); color: #8a5a00;">SINGLE</span>
+        </div>
+        <div style="margin: 44px 0; flex: 1; display: flex; align-items: center;">
+          <div class="wm" style="font-size: 92px; color: var(--ink);"><span>N</span><span class="sun"></span><span>D</span></div>
+        </div>
+        <p style="font-family: var(--display); font-weight: 600; font-size: 24px; letter-spacing: -0.02em; color: var(--ink); margin: 0 0 14px; line-height: 1.12;">One person. One dock.</p>
+        <p style="font-size: 14px; color: var(--n-600); line-height: 1.55; margin: 0;">A magnetic NFC dock + the free app, with a printed QR fallback so every phone works. Wake for Fajr, work, the gym.</p>
+        <div style="margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--n-200); display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;">
+          <div>
+            <div style="font-family: var(--mono); font-size: 11px; color: var(--n-500); letter-spacing: 0.08em;">LAUNCH PRICE</div>
+            <div class="price">≈249 <small>MAD</small></div>
+          </div>
+          <div style="text-align: right; font-size: 11px; color: var(--n-500); font-family: var(--mono); letter-spacing: 0.04em;">Ink + Amber sun</div>
+        </div>
+      </div>
+
+      <!-- NOD+ -->
+      <div class="range-card dark">
+        <div style="display:flex; justify-content:space-between; align-items:center; position:relative;">
+          <div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); font-weight: 600;">The upside</div>
+          <span class="chip" style="background: var(--amber); color: var(--midnight);">NOD+</span>
+        </div>
+        <div style="margin: 44px 0; flex: 1; display: flex; align-items: center; position: relative;">
+          <div class="wm" style="font-size: 84px; color: var(--paper);"><span>N</span><span class="sun"></span><span>D</span><span style="color:var(--amber); font-family:var(--display); font-weight:700; margin-left:0.06em;">+</span></div>
+        </div>
+        <p style="font-family: var(--display); font-weight: 600; font-size: 24px; letter-spacing: -0.02em; color: var(--paper); margin: 0 0 14px; line-height: 1.12;">For the ones who go deeper.</p>
+        <p style="font-size: 14px; color: #9aa3bd; line-height: 1.55; margin: 0;">Adhan reciters &amp; premium tones, focus blocks, sleep &amp; wake insights, family streak-sharing. The core promise stays free.</p>
+        <div style="margin-top: 26px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.12); display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;">
+          <div>
+            <div style="font-family: var(--mono); font-size: 11px; color: #8a93ad; letter-spacing: 0.08em;">SUBSCRIPTION</div>
+            <div class="price" style="color:var(--paper);">≈19 <small>MAD/mo</small></div>
+          </div>
+          <div style="text-align: right; font-size: 11px; color: #8a93ad; font-family: var(--mono); letter-spacing: 0.04em;">Midnight + Amber +</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Price ladder -->
+    <div style="margin-top: 40px; background: var(--surface); border: 1px solid var(--n-200); border-radius: 20px; padding: 8px 8px;">
+      <table style="width:100%; border-collapse: collapse;">
+        <thead>
+          <tr style="text-align:left;">
+            <th style="padding:16px 18px; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--n-500); font-weight:600;">Offer</th>
+            <th style="padding:16px 18px; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--n-500); font-weight:600;">Launch</th>
+            <th style="padding:16px 18px; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--n-500); font-weight:600;">Anchor</th>
+            <th style="padding:16px 18px; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--n-500); font-weight:600;">Who it's for</th>
+          </tr>
+        </thead>
+        <tbody style="font-size:14px;">
+          <tr style="border-top:1px solid var(--n-200);">
+            <td style="padding:15px 18px; font-weight:600;">NOD Single</td>
+            <td style="padding:15px 18px;" class="mono">≈249 MAD</td>
+            <td style="padding:15px 18px; color:var(--n-400); text-decoration:line-through;" class="mono">349</td>
+            <td style="padding:15px 18px; color:var(--n-600);">One person, one dock.</td>
+          </tr>
+          <tr style="border-top:1px solid var(--n-200);">
+            <td style="padding:15px 18px; font-weight:600;">NOD Duo <span style="color:var(--n-500); font-weight:400;">· 2-pack</span></td>
+            <td style="padding:15px 18px;" class="mono">≈399 MAD</td>
+            <td style="padding:15px 18px; color:var(--n-400); text-decoration:line-through;" class="mono">598</td>
+            <td style="padding:15px 18px; color:var(--n-600);">Couples, siblings. Best gift &amp; AOV.</td>
+          </tr>
+          <tr style="border-top:1px solid var(--n-200);">
+            <td style="padding:15px 18px; font-weight:600;">NOD Family <span style="color:var(--n-500); font-weight:400;">· 3-pack</span></td>
+            <td style="padding:15px 18px;" class="mono">≈549 MAD</td>
+            <td style="padding:15px 18px; color:var(--n-400); text-decoration:line-through;" class="mono">897</td>
+            <td style="padding:15px 18px; color:var(--n-600);">Households; Ramadan gifting.</td>
+          </tr>
+          <tr style="border-top:1px solid var(--n-200);">
+            <td style="padding:15px 18px; font-weight:600;">NOD+ <span style="color:var(--n-500); font-weight:400;">· subscription</span></td>
+            <td style="padding:15px 18px;" class="mono">≈19/mo · 149/yr</td>
+            <td style="padding:15px 18px; color:var(--n-400);">—</td>
+            <td style="padding:15px 18px; color:var(--n-600);">Power users: reciters, focus, insights.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Ramadan edition · seasonal -->
+    <div style="display:grid; grid-template-columns: 1.3fr 1fr; gap:16px; margin-top:24px;">
+      <div style="background: linear-gradient(135deg, #0D1531 0%, #172143 100%); border-radius: 20px; padding: 32px 36px; color:#fff; position:relative; overflow:hidden;">
+        <div style="position:absolute; top:-100px; right:-80px; width:260px; height:260px; background: radial-gradient(circle, rgba(248,201,92,0.22), transparent 65%);"></div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; position:relative;">
+          <span style="font-family:var(--mono); font-size:12px; color:#8a93ad; letter-spacing:0.1em;">SEASONAL · OPT-IN</span>
+          <span class="chip" style="background: var(--dawn); color: var(--midnight);">RAMADAN EDITION</span>
+        </div>
+        <h3 style="font-family:var(--display); font-size: clamp(24px,3vw,34px); font-weight:700; letter-spacing:-0.025em; line-height:1.05; margin:0 0 12px; position:relative;">The one moment built for NOD.</h3>
+        <p style="font-size:15px; color:#b9c0d6; line-height:1.6; margin:0; position:relative; max-width:48ch;">Ramadan reorganises the whole country's sleep around Suhoor and Fajr — a recurring, nationwide peak that maps perfectly onto the product. A limited gold-on-midnight edition, gifting bundles, and the Adhan front and centre. Gold may lead in place of amber for the season only.</p>
+      </div>
+      <!-- The dock object -->
+      <div style="background: var(--surface); border:1px solid var(--n-200); border-radius:20px; padding:32px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px;">
+        <div style="font-family:var(--mono); font-size:11px; color:var(--n-500); letter-spacing:0.1em; align-self:flex-start;">THE DOCK · BRAND APPLICATION</div>
+        <div style="width:150px; height:150px; border-radius:50%; background: var(--midnight); display:flex; align-items:center; justify-content:center; box-shadow: 0 18px 40px rgba(13,21,49,0.22); position:relative;">
+          <svg width="78" height="78" viewBox="0 0 100 100" aria-hidden="true">
+            <line x1="20" y1="62" x2="80" y2="62" stroke="#F4A52A" stroke-width="6" stroke-linecap="round"/>
+            <path d="M30 62a20 20 0 0 1 40 0" fill="none" stroke="#F4A52A" stroke-width="6"/>
+            <g stroke="#F4A52A" stroke-width="5" stroke-linecap="round"><line x1="50" y1="20" x2="50" y2="30"/><line x1="27" y1="29" x2="33" y2="35"/><line x1="73" y1="29" x2="67" y2="35"/></g>
+          </svg>
+        </div>
+        <div style="font-size:13px; color:var(--n-500); text-align:center; line-height:1.5;">A silent NFC puck. The sun, embossed.<br/>Magnet for the fridge, QR on the back.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FINAL ════════════════════════════════════════════════ -->
+<section id="kit" style="background: var(--paper-soft); text-align: center; padding: 96px 0;">
+  <div class="wrap-sm">
+    <div class="wm" style="font-size:56px; color:var(--ink); justify-content:center; margin-bottom:24px;"><span>N</span><span class="sun"></span><span>D</span></div>
+    <h2 style="font-family:var(--display); font-size: clamp(34px, 5vw, 58px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; margin: 0 0 20px;">The brand kit.</h2>
+    <p style="font-size: 17px; color: var(--n-600); max-width: 520px; margin: 0 auto 32px;">Wordmark &amp; the sun, palette, type, motion tokens, packaging, the Arabic lockup. Everything you need to speak NOD — نوض — correctly.</p>
+    <a href="#top" class="btn btn-ink btn-lg">Download brand kit</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="wm" style="justify-content:flex-start;"><span>N</span><span class="sun"></span><span>D</span></div>
+    <div>© 2026 NOD · <span class="ar" style="display:inline; color:var(--amber);">نوض</span> — get up. · Brand system v1.0 · Morocco · Prepared by Almobadir · Confidential working draft.</div>
+  </div>
+</footer>
+
+<script>
+  /* ── Signature: The Rise — tap the alarm, the sun comes up ── */
+  (function () {
+    var stage = document.getElementById('riseStage');
+    var btn = document.getElementById('riseBtn');
+    var reset = document.getElementById('riseReset');
+    if (!stage || !btn || !reset) return;
+    btn.addEventListener('click', function () {
+      stage.classList.add('risen');
+      reset.style.display = 'inline-flex';
+    });
+    reset.addEventListener('click', function () {
+      stage.classList.remove('risen');
+      reset.style.display = 'none';
+    });
+  })();
+
+  /* ── Index nav: highlight the section in view ── */
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.index-nav-inner a'));
+    var map = {};
+    links.forEach(function (a) { var id = a.getAttribute('href').slice(1); map[id] = a; });
+    if (!('IntersectionObserver' in window)) return;
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && map[e.target.id]) {
+          links.forEach(function (l) { l.style.color = ''; });
+          map[e.target.id].style.color = 'var(--coral)';
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('section[id]').forEach(function (s) { obs.observe(s); });
+  })();
+</script>
+</body>
+</html>

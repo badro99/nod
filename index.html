@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>NOD · نوض</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D1531'/%3E%3Cline x1='14' y1='40' x2='50' y2='40' stroke='%23F4A52A' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M20 40a12 12 0 0 1 24 0' fill='none' stroke='%23F4A52A' stroke-width='4'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Cairo:wght@800&display=swap" rel="stylesheet" />
+<style>
+  :root { --amber:#F4A52A; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:radial-gradient(120% 80% at 50% 120%, rgba(244,165,42,.14), transparent 55%), #0D1531; color:#fff; font-family:Sora,system-ui,sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:34px; padding:40px; text-align:center; }
+  .wm { font-weight:800; font-size:clamp(48px,9vw,72px); letter-spacing:-.05em; display:inline-flex; align-items:center; }
+  .wm .o { color:var(--amber); width:.7em; height:.7em; border:.12em solid currentColor; border-radius:50%; margin:0 .04em; position:relative; overflow:hidden; box-sizing:border-box; }
+  .wm .o::before { content:""; position:absolute; left:-16%; right:-16%; top:60%; height:.085em; background:currentColor; }
+  .wm .o::after { content:""; position:absolute; left:0; right:0; bottom:0; height:40%; background:currentColor; }
+  .sub { font-family:'Cairo',sans-serif; color:var(--amber); font-size:22px; margin-top:6px; }
+  .cards { display:flex; gap:16px; flex-wrap:wrap; justify-content:center; }
+  a.card { display:block; width:240px; padding:26px; border-radius:20px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); color:#fff; text-decoration:none; transition:.2s; }
+  a.card:hover { background:rgba(244,165,42,.12); border-color:rgba(244,165,42,.4); transform:translateY(-4px); }
+  a.card b { font-size:19px; } a.card span { display:block; color:#9aa3bd; font-size:13px; font-weight:400; margin-top:6px; font-family:system-ui; }
+  .foot { color:#6b738f; font-size:12px; }
+</style>
+</head>
+<body>
+  <div><div class="wm"><span>N</span><span class="o"></span><span>D</span></div><div class="sub">نوض — get up</div></div>
+  <div class="cards">
+    <a class="card" href="NODapp.html"><b>L'application →</b><span>Aperçu de l'app · Prières, réveil, focus</span></a>
+    <a class="card" href="NODproduct.html"><b>Le site →</b><span>Landing page produit</span></a>
+    <a class="card" href="NODbrand.html"><b>La marque →</b><span>Charte &amp; identité</span></a>
+  </div>
+  <div class="foot">Concept pré-lancement · © 2026 NOD</div>
+</body>
+</html>

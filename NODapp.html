@@ -10,9 +10,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --midnight: #0D1531; --ink2: #0b1228; --indigo: #182449; --line: rgba(255,255,255,0.08);
+    --midnight: #0D1531; --ink2: #FAF8F4; --indigo: #182449; --line: #E6DFD2;
     --amber: #F4A52A; --coral: #EF6A41; --gold: #F8C95C; --teal: #2bb89a; --majorelle: #5b73e8;
-    --txt: #eef1f8; --mut: #9aa3bd; --mut2: #6b738f;
+    --paper: #F7F4EE; --surface: #FFFFFF; --n-100: #F1ECE2;
+    --txt: #131C38; --mut: #726A5E; --mut2: #A69E8E;
     --dawn: linear-gradient(105deg, #F8C95C 0%, #F4A52A 45%, #EF6A41 100%);
     --display: "Sora", system-ui, sans-serif;
     --sans: "Inter", system-ui, sans-serif;
@@ -23,31 +24,31 @@
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
-  body { background: radial-gradient(130% 80% at 50% 118%, rgba(244,165,42,0.10), transparent 52%), linear-gradient(180deg, #090d20 0%, #0D1531 55%, #080c1e 100%); color: var(--txt); font-family: var(--sans); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+  body { background: radial-gradient(130% 80% at 50% 120%, rgba(244,165,42,0.13), transparent 55%), var(--paper); color: var(--txt); font-family: var(--sans); -webkit-font-smoothing: antialiased; min-height: 100vh; }
   .ar { font-family: var(--ar); direction: rtl; }
   .mono { font-family: var(--mono); }
 
   /* stage */
   .stage { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 46px 18px 60px; }
   .lead { text-align: center; }
-  .lead .wm { font-family: var(--display); font-weight: 800; letter-spacing: -0.05em; font-size: 30px; display: inline-flex; align-items: center; color: #fff; }
+  .lead .wm { font-family: var(--display); font-weight: 800; letter-spacing: -0.05em; font-size: 30px; display: inline-flex; align-items: center; color: var(--txt); }
   .lead .wm .sun { color: var(--amber); width: 0.74em; height: 0.74em; margin: 0 0.05em; border-radius: 50%; border: 0.125em solid currentColor; position: relative; overflow: hidden; box-sizing: border-box; }
   .lead .wm .sun::before { content: ""; position: absolute; left: -16%; right: -16%; top: 60%; height: 0.085em; background: currentColor; }
   .lead .wm .sun::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: currentColor; }
   .lead .sub { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mut); margin-top: 8px; }
   .hints { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
   .hints span { font-family: var(--mono); font-size: 11px; color: var(--mut); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
-  .hints b { color: var(--amber); font-weight: 500; }
+  .hints b { color: var(--coral); font-weight: 500; }
 
   /* device */
-  .device { width: 390px; height: 820px; border-radius: 56px; background: linear-gradient(160deg, #20242e, #0a0c12); padding: 13px; box-shadow: 0 60px 130px rgba(0,0,0,0.65), inset 0 0 0 2px rgba(255,255,255,0.07); position: relative; flex: 0 0 auto; }
+  .device { width: 390px; height: 820px; border-radius: 56px; background: linear-gradient(160deg, #20242e, #0a0c12); padding: 13px; box-shadow: 0 40px 90px rgba(19,28,56,0.22), inset 0 0 0 2px rgba(255,255,255,0.07); position: relative; flex: 0 0 auto; }
   .screen { width: 100%; height: 100%; border-radius: 44px; overflow: hidden; background: var(--ink2); display: flex; flex-direction: column; position: relative; }
   .island { position: absolute; top: 13px; left: 50%; transform: translateX(-50%); width: 116px; height: 33px; background: #000; border-radius: 19px; z-index: 60; }
-  .statusbar { height: 52px; flex: 0 0 auto; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 28px 7px; font-family: var(--mono); font-weight: 500; font-size: 14px; color: #fff; z-index: 40; }
+  .statusbar { height: 52px; flex: 0 0 auto; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 28px 7px; font-family: var(--mono); font-weight: 500; font-size: 14px; color: var(--txt); z-index: 40; }
   .statusbar .ic { display: inline-flex; gap: 6px; align-items: center; }
-  .statusbar .bat { width: 24px; height: 12px; border: 1.5px solid #fff; border-radius: 3px; position: relative; }
-  .statusbar .bat::after { content: ""; position: absolute; left: 1.5px; top: 1.5px; bottom: 1.5px; width: 70%; background: #fff; border-radius: 1px; }
-  .statusbar .bat::before { content: ""; position: absolute; right: -3px; top: 3px; bottom: 3px; width: 2px; background: #fff; border-radius: 1px; }
+  .statusbar .bat { width: 24px; height: 12px; border: 1.5px solid currentColor; border-radius: 3px; position: relative; }
+  .statusbar .bat::after { content: ""; position: absolute; left: 1.5px; top: 1.5px; bottom: 1.5px; width: 70%; background: currentColor; border-radius: 1px; }
+  .statusbar .bat::before { content: ""; position: absolute; right: -3px; top: 3px; bottom: 3px; width: 2px; background: currentColor; border-radius: 1px; }
 
   /* viewport */
   .viewport { flex: 1; overflow-y: auto; overflow-x: hidden; position: relative; }
@@ -59,35 +60,35 @@
   .h-screen { display: flex; align-items: center; justify-content: space-between; padding: 8px 0 16px; }
   .h-screen .t { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: -0.03em; }
   .h-screen .s { font-size: 13px; color: var(--mut); margin-top: 2px; }
-  .pill-btn { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.06); border: 1px solid var(--line); color: var(--txt); display: flex; align-items: center; justify-content: center; cursor: pointer; }
-  .pill-btn:hover { background: rgba(255,255,255,0.1); }
+  .pill-btn { width: 38px; height: 38px; border-radius: 50%; background: rgba(19,28,56,0.05); border: 1px solid var(--line); color: var(--txt); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .pill-btn:hover { background: rgba(19,28,56,0.09); }
 
   /* cards */
-  .card { background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 22px; padding: 18px; margin-bottom: 14px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 18px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(19,28,56,0.04), 0 10px 24px rgba(19,28,56,0.05); }
   .card.amberglow { background: linear-gradient(150deg, rgba(244,165,42,0.16), rgba(239,106,65,0.06)); border-color: rgba(244,165,42,0.3); position: relative; overflow: hidden; }
   .card.amberglow::after { content: ""; position: absolute; top: -60px; right: -50px; width: 180px; height: 180px; background: radial-gradient(circle, rgba(244,165,42,0.3), transparent 65%); }
-  .eyebrow { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); }
-  .big-time { font-family: var(--mono); font-weight: 600; font-size: 52px; letter-spacing: -0.02em; line-height: 1; color: #fff; }
+  .eyebrow { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mut); }
+  .big-time { font-family: var(--mono); font-weight: 600; font-size: 52px; letter-spacing: -0.02em; line-height: 1; color: var(--txt); }
   .seg { font-size: 12px; color: var(--mut); }
 
   /* row / list */
   .row { display: flex; align-items: center; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line); }
   .row:last-child { border-bottom: 0; }
-  .row .rt { font-family: var(--mono); font-weight: 500; font-size: 24px; color: #fff; min-width: 76px; }
+  .row .rt { font-family: var(--mono); font-weight: 500; font-size: 24px; color: var(--txt); min-width: 76px; }
   .row .rl { flex: 1; }
   .row .rl .n { font-size: 15px; font-weight: 600; }
   .row .rl .d { font-size: 12px; color: var(--mut); margin-top: 2px; }
   .picon { flex: 0 0 auto; color: var(--mut); display: flex; align-items: center; }
 
   /* toggle */
-  .toggle { width: 50px; height: 30px; border-radius: 999px; background: rgba(255,255,255,0.12); position: relative; cursor: pointer; transition: background .25s var(--ease); flex: 0 0 auto; }
+  .toggle { width: 50px; height: 30px; border-radius: 999px; background: rgba(19,28,56,0.14); position: relative; cursor: pointer; transition: background .25s var(--ease); flex: 0 0 auto; }
   .toggle i { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: left .25s var(--spring); box-shadow: 0 2px 6px rgba(0,0,0,0.4); }
   .toggle.on { background: var(--amber); }
   .toggle.on i { left: 23px; }
 
   /* prayer strip */
   .prayers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
-  .prayers .p { background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 14px; padding: 11px 4px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .prayers .p { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 11px 4px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
   .prayers .p .pic { color: var(--mut); display: flex; }
   .prayers .p .pa { font-family: var(--ar); font-weight: 700; font-size: 14px; color: var(--mut); }
   .prayers .p .pt { font-family: var(--mono); font-size: 11.5px; color: var(--txt); }
@@ -98,33 +99,33 @@
   /* streak dots */
   .week { display: flex; gap: 8px; margin-top: 14px; }
   .week .d { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-  .week .d .dot { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.06); color: var(--mut); font-size: 11px; }
+  .week .d .dot { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--n-100); color: var(--mut); font-size: 11px; }
   .week .d.kept .dot { background: var(--amber); color: var(--midnight); }
   .week .d .lab { font-size: 10px; color: var(--mut); }
   .flame { display: inline-flex; align-items: center; gap: 8px; }
-  .flame .num { font-family: var(--display); font-weight: 800; font-size: 34px; letter-spacing: -0.03em; color: var(--gold); }
+  .flame .num { font-family: var(--display); font-weight: 800; font-size: 34px; letter-spacing: -0.03em; color: var(--coral); }
 
   /* buttons */
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 15px; border-radius: 16px; font-family: var(--sans); font-weight: 600; font-size: 15px; border: 0; cursor: pointer; transition: transform .15s var(--ease), filter .2s; }
   .btn:active { transform: scale(0.98); }
   .btn-amber { background: var(--amber); color: var(--midnight); }
   .btn-amber:hover { filter: brightness(1.06); }
-  .btn-ghost { background: rgba(255,255,255,0.06); color: var(--txt); border: 1px solid var(--line); }
-  .btn-ghost:hover { background: rgba(255,255,255,0.1); }
-  .tag { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: rgba(244,165,42,0.16); color: var(--amber); }
+  .btn-ghost { background: rgba(19,28,56,0.05); color: var(--txt); border: 1px solid var(--line); }
+  .btn-ghost:hover { background: rgba(19,28,56,0.09); }
+  .tag { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: rgba(244,165,42,0.18); color: #A8631A; }
 
   /* focus apps */
   .applist { display: flex; gap: 10px; margin: 14px 0; }
   .applist span { width: 46px; height: 46px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; color: #fff; position: relative; }
   .applist span.locked { filter: grayscale(0.5) brightness(0.6); }
-  .applist span.locked::after { content: ""; position: absolute; right: -4px; bottom: -4px; width: 18px; height: 18px; border-radius: 50%; background: var(--midnight); border: 1px solid var(--line); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23F4A52A' stroke-width='2.5'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; }
-  .timer { font-family: var(--mono); font-weight: 600; font-size: 56px; letter-spacing: -0.02em; text-align: center; color: #fff; }
+  .applist span.locked::after { content: ""; position: absolute; right: -4px; bottom: -4px; width: 18px; height: 18px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23F4A52A' stroke-width='2.5'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; }
+  .timer { font-family: var(--mono); font-weight: 600; font-size: 56px; letter-spacing: -0.02em; text-align: center; color: var(--txt); }
   .bars { display: flex; align-items: flex-end; gap: 6px; height: 70px; margin-top: 10px; }
   .bars i { flex: 1; background: rgba(244,165,42,0.5); border-radius: 4px 4px 0 0; }
   .bars i.hi { background: var(--amber); }
 
   /* segmented (langue) */
-  .segmented { display: flex; gap: 6px; background: rgba(255,255,255,0.05); border: 1px solid var(--line); border-radius: 14px; padding: 5px; }
+  .segmented { display: flex; gap: 6px; background: var(--n-100); border: 1px solid var(--line); border-radius: 14px; padding: 5px; }
   .segmented button { flex: 1; border: 0; background: transparent; color: var(--mut); font-family: var(--sans); font-weight: 600; font-size: 13px; padding: 9px 4px; border-radius: 10px; cursor: pointer; transition: .2s; }
   .segmented button.on { background: var(--amber); color: var(--midnight); }
   .segmented button .a { font-family: var(--ar); }
@@ -135,7 +136,7 @@
   @keyframes wv { 0%,100% { height: 30%; } 50% { height: 100%; } }
 
   /* tab bar */
-  .tabbar { flex: 0 0 auto; height: 78px; display: flex; align-items: center; padding: 6px 6px 22px; background: linear-gradient(180deg, rgba(11,18,40,0), var(--ink2) 40%); border-top: 1px solid var(--line); position: relative; z-index: 40; }
+  .tabbar { flex: 0 0 auto; height: 78px; display: flex; align-items: center; padding: 6px 6px 22px; background: linear-gradient(180deg, rgba(250,248,244,0), var(--ink2) 45%); border-top: 1px solid var(--line); position: relative; z-index: 40; }
   .tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: 0; color: var(--mut2); cursor: pointer; font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: -0.01em; transition: color .2s; }
   .tab svg { width: 22px; height: 22px; }
   .tab.on { color: var(--amber); }
@@ -145,28 +146,67 @@
   .ringing.show { display: flex; }
   .ringing .sky { position: absolute; inset: 0; background: var(--dawn); opacity: 0; transition: opacity 1.3s var(--ease); }
   .ringing .horizon { position: absolute; left: 0; right: 0; bottom: 200px; height: 2px; background: rgba(255,255,255,0.25); z-index: 2; }
-  .ringing .sundisc { position: absolute; left: 50%; bottom: 120px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #FFE6A8, var(--amber)); transform: translate(-50%, 160px); opacity: 0; transition: transform 1.3s var(--spring), opacity .8s var(--ease); box-shadow: 0 0 80px rgba(244,165,42,0.7); z-index: 1; }
+  .ringing .sundisc { position: absolute; left: 50%; bottom: 120px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #FFE6A8, var(--amber)); transform: translate(-50%, 160px); opacity: 0; transition: transform 1.6s var(--spring), opacity .8s var(--ease); box-shadow: 0 0 80px rgba(244,165,42,0.7); z-index: 1; }
   .ringing .content { position: relative; z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 8px; transition: opacity .5s; }
   .ringing .rtop { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); }
   .ringing .rtime { font-family: var(--mono); font-weight: 600; font-size: 72px; color: #fff; letter-spacing: -0.02em; line-height: 1; }
-  .ringing .rrec { font-size: 13px; color: var(--mut); display: inline-flex; align-items: center; gap: 8px; }
+  .ringing .rrec { font-size: 13px; color: rgba(255,255,255,0.62); display: inline-flex; align-items: center; gap: 8px; }
   .ringing .rar { font-family: var(--ar); font-weight: 800; font-size: 34px; color: var(--amber); margin: 6px 0 2px; }
   .ringing .tapzone { margin-top: 26px; width: 150px; height: 150px; border-radius: 50%; border: 2px solid var(--amber); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 6px; color: var(--amber); cursor: pointer; background: rgba(244,165,42,0.08); animation: pulse 1.3s var(--ease) infinite; }
-  .ringing .tapzone .tt { font-size: 12px; font-weight: 600; color: var(--txt); }
-  .ringing .tapzone .th { font-size: 9.5px; color: var(--mut); }
+  .ringing .tapzone .tt { font-size: 12px; font-weight: 600; color: #fff; }
+  .ringing .tapzone .th { font-size: 9.5px; color: rgba(255,255,255,0.5); }
   @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(244,165,42,0.5); } 50% { box-shadow: 0 0 0 22px rgba(244,165,42,0); } }
-  .ringing .greet { position: relative; z-index: 5; opacity: 0; transition: opacity .7s var(--ease) .5s; }
+  .ringing .greet { position: absolute; left: 0; right: 0; top: 52%; transform: translateY(-50%); z-index: 5; opacity: 0; transition: opacity .7s var(--ease); }
   .ringing .greet .g1 { font-family: var(--display); font-weight: 700; font-size: 28px; color: var(--midnight); }
   .ringing .greet .g2 { font-family: var(--ar); font-weight: 800; font-size: 34px; color: var(--midnight); }
   .ringing .greet .g3 { font-size: 13px; color: rgba(13,21,49,0.7); margin-top: 8px; font-weight: 600; }
   .ringing.risen .sky { opacity: 1; }
-  .ringing.risen .sundisc { transform: translate(-50%, 0); opacity: 1; }
+  .ringing.risen .sundisc { transform: translate(-50%, -480px); opacity: 1; }
   .ringing.risen .content { opacity: 0; pointer-events: none; }
-  .ringing.risen .greet { opacity: 1; }
+  .ringing.risen .greet { opacity: 1; transition-delay: 1.75s; }
   .ringing.risen .horizon { opacity: 0; }
 
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   @media (max-width: 440px) { .device { transform: scale(0.92); } }
+
+  /* ── interaction layer: scrim · sheets · toasts · pairing ── */
+  .scrim { position: absolute; inset: 0; z-index: 90; background: rgba(19,28,56,0.32); opacity: 0; pointer-events: none; transition: opacity .32s var(--ease); }
+  .scrim.show { opacity: 1; pointer-events: auto; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 95; background: var(--paper); border-radius: 28px 28px 0 0; padding: 12px 22px 26px; transform: translateY(105%); transition: transform .44s var(--spring); max-height: 88%; overflow-y: auto; box-shadow: 0 -18px 50px rgba(19,28,56,0.18); }
+  .sheet.show { transform: translateY(0); }
+  .sheet::-webkit-scrollbar { width: 0; }
+  .sheet .grab { width: 38px; height: 5px; border-radius: 3px; background: var(--n-200); margin: 2px auto 16px; }
+  .sheet .sh-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+  .sheet .sh-t { font-family: var(--display); font-weight: 700; font-size: 21px; letter-spacing: -0.02em; }
+  .sheet .sh-x { width: 32px; height: 32px; border-radius: 50%; background: rgba(19,28,56,0.05); border: 0; color: var(--mut); display: flex; align-items: center; justify-content: center; cursor: pointer; flex: 0 0 auto; }
+  .sheet .sh-sub { font-size: 13px; color: var(--mut); margin: -2px 0 16px; line-height: 1.55; }
+  .field { margin-bottom: 14px; }
+  .field > label { display: block; font-size: 12px; font-weight: 600; color: var(--mut); margin-bottom: 7px; }
+  .input { width: 100%; border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 13px 14px; font-family: var(--sans); font-size: 15px; color: var(--txt); -webkit-appearance: none; }
+  .input:focus { outline: none; border-color: var(--amber); }
+  input.input[type="time"] { font-family: var(--mono); font-size: 17px; }
+  .daysrow { display: flex; gap: 6px; }
+  .daysrow .day { flex: 1; text-align: center; padding: 10px 0; border-radius: 11px; border: 1px solid var(--line); background: var(--surface); font-size: 12.5px; font-weight: 600; color: var(--mut); cursor: pointer; transition: .15s var(--ease); }
+  .daysrow .day.on { background: var(--amber); border-color: var(--amber); color: var(--midnight); }
+  .optlist { display: flex; flex-direction: column; }
+  .opt { display: flex; align-items: center; gap: 12px; padding: 14px 2px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .opt:last-child { border-bottom: 0; }
+  .opt .o-main { flex: 1; }
+  .opt .o-n { font-size: 15px; font-weight: 600; }
+  .opt .o-d { font-size: 12px; color: var(--mut); margin-top: 1px; }
+  .opt .o-check { width: 22px; height: 22px; color: var(--amber); opacity: 0; flex: 0 0 auto; }
+  .opt.sel .o-check { opacity: 1; }
+  .opt.sel .o-n { color: var(--amber); }
+  .btn-danger { background: rgba(226,83,58,0.12); color: #D8442B; }
+  .btn-danger:hover { background: rgba(226,83,58,0.18); }
+  .toast-wrap { position: absolute; left: 0; right: 0; bottom: 92px; z-index: 100; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; padding: 0 20px; }
+  .toast { background: var(--ink); color: var(--paper); font-size: 13.5px; font-weight: 500; padding: 11px 18px; border-radius: 999px; box-shadow: 0 12px 30px rgba(19,28,56,0.28); transform: translateY(14px); opacity: 0; transition: .3s var(--ease); display: flex; align-items: center; gap: 9px; max-width: 100%; }
+  .toast.show { transform: none; opacity: 1; }
+  .toast .tdot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); flex: 0 0 auto; }
+  .pairing { text-align: center; padding: 10px 0 8px; }
+  .pair-ring { width: 144px; height: 144px; border-radius: 50%; border: 2px solid var(--amber); display: flex; align-items: center; justify-content: center; color: var(--amber); margin: 6px auto 18px; background: rgba(244,165,42,0.08); cursor: pointer; animation: pulse 1.3s var(--ease) infinite; }
+  .pair-ring.found { animation: none; border-color: var(--teal); color: var(--teal); background: rgba(43,184,154,0.12); }
+  .pair-ph { font-size: 13.5px; color: var(--mut); line-height: 1.6; min-height: 40px; }
 </style>
 </head>
 <body>
@@ -181,7 +221,7 @@
       <div class="island"></div>
       <div class="statusbar">
         <span>22:30</span>
-        <span class="ic"><svg width="17" height="12" viewBox="0 0 17 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="5.5" width="3" height="6.5" rx="1"/><rect x="9" y="3" width="3" height="9" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg><span class="bat"></span></span>
+        <span class="ic"><svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="5.5" width="3" height="6.5" rx="1"/><rect x="9" y="3" width="3" height="9" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg><span class="bat"></span></span>
       </div>
 
       <div class="viewport" id="viewport">
@@ -191,7 +231,7 @@
           <div class="h-screen">
             <div>
               <div class="t">Bonne nuit, Badr</div>
-              <div class="s">Sam · 13 juin · Tanger</div>
+              <div class="s">Sam · 13 juin · <span class="city">Tanger</span></div>
             </div>
             <button class="pill-btn" data-tab="me" title="Profil"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></button>
           </div>
@@ -200,8 +240,8 @@
             <div style="display:flex; justify-content:space-between; align-items:flex-start; position:relative;">
               <div>
                 <div class="eyebrow">Prochaine alarme · Fajr</div>
-                <div class="big-time">05:14</div>
-                <div class="seg">dans 6h 44 · Adhan · Mishary Alafasy</div>
+                <div class="big-time" id="heroFajr">05:14</div>
+                <div class="seg">dans 6h 44 · Adhan · <span class="reciter">Mishary Alafasy</span></div>
               </div>
               <button class="pill-btn" data-ring style="background:var(--amber); color:var(--midnight); border-color:transparent;" title="Aperçu"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
             </div>
@@ -211,7 +251,7 @@
             <div style="font-size:13px; font-weight:600; color:var(--mut);">Prières du jour</div>
             <div style="font-size:12px; color:var(--amber); cursor:pointer;" data-tab="fajr">Tout →</div>
           </div>
-          <div class="prayers">
+          <div class="prayers" id="homePrayers" data-tab="fajr" style="cursor:pointer;">
             <div class="p next"><span class="pic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="18" x2="21" y2="18"/><path d="M7.5 18a4.5 4.5 0 0 1 9 0"/><line x1="12" y1="4" x2="12" y2="6.5"/><line x1="5.5" y1="8.5" x2="7.2" y2="10.2"/><line x1="18.5" y1="8.5" x2="16.8" y2="10.2"/></svg></span><div class="pa ar">الفجر</div><div class="pt">05:14</div></div>
             <div class="p done"><span class="pic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.6"/><line x1="12" y1="2.5" x2="12" y2="4.8"/><line x1="12" y1="19.2" x2="12" y2="21.5"/><line x1="2.5" y1="12" x2="4.8" y2="12"/><line x1="19.2" y1="12" x2="21.5" y2="12"/><line x1="5.6" y1="5.6" x2="7.2" y2="7.2"/><line x1="16.8" y1="16.8" x2="18.4" y2="18.4"/><line x1="5.6" y1="18.4" x2="7.2" y2="16.8"/><line x1="16.8" y1="7.2" x2="18.4" y2="5.6"/></svg></span><div class="pa ar">الظهر</div><div class="pt">13:32</div></div>
             <div class="p done"><span class="pic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="20" x2="21" y2="20"/><circle cx="14.5" cy="11" r="3.3"/><line x1="14.5" y1="4" x2="14.5" y2="6"/><line x1="20.6" y1="8" x2="19.1" y2="9.2"/><line x1="9.2" y1="8.4" x2="10.6" y2="9.7"/><line x1="21" y1="14.6" x2="19.2" y2="13.9"/></svg></span><div class="pa ar">العصر</div><div class="pt">17:18</div></div>
@@ -222,10 +262,10 @@
           <div class="card" style="margin-top:14px;">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <div>
-                <div class="eyebrow" style="color:var(--gold);">Série Fajr</div>
+                <div class="eyebrow" style="color:var(--coral);">Série Fajr</div>
                 <div class="flame"><span class="num">12</span><span style="font-size:13px; color:var(--mut);">réussies · record 18</span></div>
               </div>
-              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4 4 5 4 9a4 4 0 0 1-8 0c0-1.5 1-2.5 1.5-3.5"/><path d="M7 15a5 5 0 0 0 10 0"/></svg>
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4 4 5 4 9a4 4 0 0 1-8 0c0-1.5 1-2.5 1.5-3.5"/><path d="M7 15a5 5 0 0 0 10 0"/></svg>
             </div>
             <div class="week">
               <div class="d kept"><div class="dot">✓</div><div class="lab">L</div></div>
@@ -240,7 +280,7 @@
 
           <button class="btn btn-ghost" data-tab="focus"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Lancer une session focus</button>
 
-          <div style="display:flex; align-items:center; gap:10px; margin-top:16px; color:var(--mut); font-size:12.5px;">
+          <div data-action="dock-detail" data-dock="0" style="display:flex; align-items:center; gap:10px; margin-top:16px; color:var(--mut); font-size:12.5px; cursor:pointer;">
             <span style="width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal);"></span>
             Dock NOD · connecté · <b style="color:var(--txt);font-weight:600;">salle de bain</b>
           </div>
@@ -250,29 +290,29 @@
         <section class="view" id="v-alarms">
           <div class="h-screen">
             <div><div class="t">Alarmes</div><div class="s">On ne les arrête qu'au dock</div></div>
-            <button class="pill-btn" title="Ajouter"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button class="pill-btn" data-action="add-alarm" title="Ajouter"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
           </div>
 
           <div class="card amberglow">
             <div class="row" style="border:0; padding:4px 0;">
-              <div class="rt" style="color:var(--amber);">05:14</div>
-              <div class="rl"><div class="n" style="display:flex; align-items:center; gap:7px;">Fajr <span class="tag">Adhan · auto</span></div><div class="d ar" style="direction:rtl; color:var(--gold);">صلّي الفجر فوقتو · كل يوم</div></div>
+              <div class="rt" id="alarmFajr" style="color:var(--amber);">05:14</div>
+              <div class="rl"><div class="n" style="display:flex; align-items:center; gap:7px;">Fajr <span class="tag">Adhan · auto</span></div><div class="d ar" style="direction:rtl; color:var(--coral);">صلّي الفجر فوقتو · كل يوم</div></div>
               <div class="toggle on" data-toggle><i></i></div>
             </div>
           </div>
 
-          <div class="card">
-            <div class="row">
+          <div class="card" id="alarmList">
+            <div class="row" data-action="edit-alarm">
               <div class="rt">07:00</div>
               <div class="rl"><div class="n">Travail</div><div class="d">Lun – Ven · sonnerie · Lever du soleil</div></div>
               <div class="toggle on" data-toggle><i></i></div>
             </div>
-            <div class="row">
+            <div class="row" data-action="edit-alarm">
               <div class="rt">06:00</div>
               <div class="rl"><div class="n">Sport</div><div class="d">Sam, Dim</div></div>
               <div class="toggle" data-toggle><i></i></div>
             </div>
-            <div class="row">
+            <div class="row" data-action="edit-alarm">
               <div class="rt">13:10</div>
               <div class="rl"><div class="n">Sieste</div><div class="d">Une fois · 20 min</div></div>
               <div class="toggle" data-toggle><i></i></div>
@@ -288,8 +328,8 @@
         <!-- PRIÈRES -->
         <section class="view" id="v-fajr">
           <div class="h-screen">
-            <div><div class="t">Prières</div><div class="s">Tanger · 13 juin</div></div>
-            <button class="pill-btn" title="Ville"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></button>
+            <div><div class="t">Prières</div><div class="s"><span class="city">Tanger</span> · 13 juin</div></div>
+            <button class="pill-btn" data-action="city" title="Ville"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></button>
           </div>
 
           <div class="card amberglow">
@@ -298,11 +338,11 @@
               <div class="big-time">05:14</div>
               <div class="wave" style="margin-bottom:10px;"><i style="height:40%"></i><i style="height:80%"></i><i style="height:100%"></i><i style="height:55%"></i><i style="height:75%"></i></div>
             </div>
-            <div class="seg">Adhan · Mishary Alafasy · ne s'arrête pas tant que vous n'êtes pas levé</div>
+            <div class="seg">Adhan · <span class="reciter">Mishary Alafasy</span> · ne s'arrête pas tant que vous n'êtes pas levé</div>
           </div>
 
           <div style="margin:6px 2px 10px; font-size:13px; font-weight:600; color:var(--mut);">Les cinq · aujourd'hui</div>
-          <div class="card" style="padding:6px 18px;">
+          <div class="card" id="prayerList" style="padding:6px 18px;">
             <div class="row">
               <span class="picon" style="color:var(--amber);"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="18" x2="21" y2="18"/><path d="M7.5 18a4.5 4.5 0 0 1 9 0"/><line x1="12" y1="4" x2="12" y2="6.5"/><line x1="5.5" y1="8.5" x2="7.2" y2="10.2"/><line x1="18.5" y1="8.5" x2="16.8" y2="10.2"/></svg></span>
               <div class="rl"><div class="n" style="display:flex; gap:10px; align-items:center;"><span class="ar" style="color:var(--amber); font-weight:800; font-size:17px;">الفجر</span> Fajr</div></div>
@@ -332,8 +372,8 @@
 
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <div class="eyebrow" style="color:var(--gold);">Série · Fajr à l'heure</div>
-              <div style="font-family:var(--display); font-weight:800; color:var(--gold); font-size:20px;">12 🔥</div>
+              <div class="eyebrow" style="color:var(--coral);">Série · Fajr à l'heure</div>
+              <div style="font-family:var(--display); font-weight:800; color:var(--coral); font-size:20px;">12 🔥</div>
             </div>
             <div class="week">
               <div class="d kept"><div class="dot">✓</div><div class="lab">8</div></div>
@@ -382,7 +422,7 @@
 
         <!-- MOI -->
         <section class="view" id="v-me">
-          <div class="h-screen"><div><div class="t">Profil</div><div class="s">Badr · Tanger</div></div></div>
+          <div class="h-screen"><div><div class="t">Profil</div><div class="s">Badr · <span class="city">Tanger</span></div></div></div>
 
           <div class="card" style="display:flex; align-items:center; gap:14px;">
             <div style="width:52px; height:52px; border-radius:50%; background:linear-gradient(150deg,var(--amber),var(--coral)); display:flex; align-items:center; justify-content:center; font-family:var(--display); font-weight:800; color:var(--midnight); font-size:22px;">B</div>
@@ -398,15 +438,15 @@
           </div>
 
           <div style="margin:18px 2px 10px; font-size:13px; font-weight:600; color:var(--mut);">Vos docks</div>
-          <div class="card" style="padding:6px 18px;">
-            <div class="row"><div class="rl"><div class="n" style="display:flex; gap:8px; align-items:center;">Dock salle de bain <span style="width:7px;height:7px;border-radius:50%;background:var(--teal);"></span></div><div class="d mono">NOD·A2 — connecté</div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--mut)" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
-            <div class="row"><div class="rl"><div class="n">Ajouter un dock</div><div class="d">Touchez un nouveau NOD pour l'appairer</div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+          <div class="card" id="dockList" style="padding:6px 18px;">
+            <div class="row" data-action="dock-detail" data-dock="0"><div class="rl"><div class="n" style="display:flex; gap:8px; align-items:center;"><span class="dock-name">Dock salle de bain</span> <span style="width:7px;height:7px;border-radius:50%;background:var(--teal);"></span></div><div class="d mono">NOD·A2 — connecté</div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--mut)" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
+            <div class="row" data-action="add-dock"><div class="rl"><div class="n">Ajouter un dock</div><div class="d">Touchez un nouveau NOD pour l'appairer</div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
           </div>
 
           <div class="card" style="padding:6px 18px;">
-            <div class="row"><div class="rl"><div class="n">Sons &amp; récitateurs</div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--mut)" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
-            <div class="row"><div class="rl"><div class="n">Notifications</div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--mut)" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
-            <div class="row"><div class="rl"><div class="n">À propos de NOD</div><div class="d">v0.1 · fait au Maroc</div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--mut)" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
+            <div class="row" data-action="reciter"><div class="rl"><div class="n">Sons &amp; récitateurs</div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--mut)" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
+            <div class="row" data-action="notifications"><div class="rl"><div class="n">Notifications</div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--mut)" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
+            <div class="row" data-action="about"><div class="rl"><div class="n">À propos de NOD</div><div class="d">v0.1 · fait au Maroc</div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--mut)" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div>
           </div>
         </section>
 
@@ -427,9 +467,9 @@
         <div class="horizon"></div>
         <div class="sundisc"></div>
         <div class="content">
-          <div class="rtop">Fajr · Tanger</div>
-          <div class="rtime">05:14</div>
-          <div class="rrec"><span class="wave"><i style="height:40%"></i><i style="height:80%"></i><i style="height:100%"></i><i style="height:60%"></i></span> Adhan · Mishary Alafasy</div>
+          <div class="rtop">Fajr · <span class="city">Tanger</span></div>
+          <div class="rtime" id="ringTime">05:14</div>
+          <div class="rrec"><span class="wave"><i style="height:40%"></i><i style="height:80%"></i><i style="height:100%"></i><i style="height:60%"></i></span> Adhan · <span class="reciter">Mishary Alafasy</span></div>
           <div class="rar">نوض</div>
           <div class="tapzone" id="ringTap">
             <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="17" r="1.6"/></svg>
@@ -456,6 +496,7 @@
 
 <script>
 (function () {
+  /* ===== view navigation ===== */
   var views = {
     today: document.getElementById('v-today'),
     alarms: document.getElementById('v-alarms'),
@@ -465,35 +506,284 @@
   };
   var tabs = document.querySelectorAll('.tab');
   var viewport = document.getElementById('viewport');
-
   function go(name) {
     Object.keys(views).forEach(function (k) { views[k].classList.toggle('active', k === name); });
     tabs.forEach(function (t) { t.classList.toggle('on', t.dataset.tab === name); });
     if (viewport) viewport.scrollTop = 0;
   }
+
+  /* ===== UI layer: scrim · sheets · toasts ===== */
+  var screen = document.querySelector('.screen');
+  var scrim = document.createElement('div'); scrim.className = 'scrim'; screen.appendChild(scrim);
+  var toastWrap = document.createElement('div'); toastWrap.className = 'toast-wrap'; screen.appendChild(toastWrap);
+  var openSheet = null;
+  function closeSheet() {
+    if (!openSheet) return;
+    var s = openSheet; openSheet = null;
+    if (s._timer) clearTimeout(s._timer);
+    s.classList.remove('show'); scrim.classList.remove('show');
+    setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 470);
+  }
+  scrim.addEventListener('click', closeSheet);
+  function sheet(opts) {
+    closeSheet();
+    var s = document.createElement('div'); s.className = 'sheet';
+    var x = '<button class="sh-x" data-close aria-label="Fermer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+    s.innerHTML = '<div class="grab"></div><div class="sh-h"><div class="sh-t">' + (opts.title || '') + '</div>' + x + '</div>' + (opts.sub ? '<div class="sh-sub">' + opts.sub + '</div>' : '') + (opts.body || '');
+    screen.appendChild(s); openSheet = s;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { scrim.classList.add('show'); s.classList.add('show'); }); });
+    return s;
+  }
+  function toast(msg) {
+    var t = document.createElement('div'); t.className = 'toast';
+    t.innerHTML = '<span class="tdot"></span><span>' + msg + '</span>';
+    toastWrap.appendChild(t);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { t.classList.add('show'); }); });
+    setTimeout(function () { t.classList.remove('show'); setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 340); }, 2200);
+  }
+
+  /* ===== mock data ===== */
+  var CITIES = {
+    'Tanger':     ['05:14', '13:32', '17:18', '20:31', '22:01'],
+    'Casablanca': ['05:09', '13:28', '17:11', '20:22', '21:50'],
+    'Rabat':      ['05:08', '13:29', '17:13', '20:25', '21:54'],
+    'Marrakech':  ['05:12', '13:33', '17:15', '20:24', '21:51'],
+    'Fès':        ['05:05', '13:26', '17:10', '20:21', '21:52'],
+    'Agadir':     ['05:20', '13:39', '17:21', '20:29', '21:55']
+  };
+  var RECITERS = ['Mishary Alafasy', 'Abdul Basit', 'Abdurrahman As-Sudais', 'Maher Al Muaiqly', 'Yasser Al Dosari'];
+  var state = { city: 'Tanger', reciter: 'Mishary Alafasy' };
+
+  function setCity(name) {
+    if (!CITIES[name]) return;
+    state.city = name;
+    Array.prototype.forEach.call(document.querySelectorAll('.city'), function (el) { el.textContent = name; });
+    var t = CITIES[name];
+    var rows = document.querySelectorAll('#prayerList .row .rt');
+    for (var i = 0; i < rows.length && i < 5; i++) rows[i].textContent = t[i];
+    var chips = document.querySelectorAll('#homePrayers .p .pt');
+    for (var j = 0; j < chips.length && j < 5; j++) chips[j].textContent = t[j];
+    ['heroFajr', 'alarmFajr', 'ringTime'].forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = t[0]; });
+  }
+  function setReciter(name) {
+    state.reciter = name;
+    Array.prototype.forEach.call(document.querySelectorAll('.reciter'), function (el) { el.textContent = name; });
+  }
+
+  /* ===== helpers ===== */
+  function checkSvg() { return '<svg class="o-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>'; }
+  function chevron() { return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--mut)" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>'; }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function toTimeVal(t) { var m = (t || '').match(/(\d{1,2}):(\d{2})/); return m ? (('0' + m[1]).slice(-2) + ':' + m[2]) : '07:00'; }
+  function dayChips(sel) {
+    return '<div class="daysrow">' + ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(function (x, i) {
+      return '<div class="day' + (sel && sel.indexOf(i) >= 0 ? ' on' : '') + '" data-day="' + i + '">' + x + '</div>';
+    }).join('') + '</div>';
+  }
+
+  /* ===== alarms ===== */
+  function saveNewAlarm() {
+    var s = openSheet; if (!s) return;
+    var time = s.querySelector('#f-time').value || '07:00';
+    var label = (s.querySelector('#f-label').value || '').trim() || 'Réveil';
+    var days = Array.prototype.map.call(s.querySelectorAll('.day.on'), function (d) {
+      return ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'][parseInt(d.getAttribute('data-day'), 10)];
+    });
+    var sound = (s.querySelector('#f-sound').value || '').trim();
+    var desc = (days.length ? (days.length === 7 ? 'Tous les jours' : days.join(', ')) : 'Une fois') + (sound ? ' · ' + sound : '');
+    var list = document.getElementById('alarmList');
+    var row = document.createElement('div'); row.className = 'row'; row.setAttribute('data-action', 'edit-alarm');
+    row.innerHTML = '<div class="rt">' + time + '</div><div class="rl"><div class="n">' + label + '</div><div class="d">' + desc + '</div></div><div class="toggle on" data-toggle><i></i></div>';
+    list.insertBefore(row, list.firstChild);
+    closeSheet(); toast('Alarme ajoutée · ' + time);
+  }
+  function saveEditAlarm() {
+    var s = openSheet; if (!s || !s._row) return;
+    s._row.querySelector('.rt').textContent = s.querySelector('#f-time').value || s._row.querySelector('.rt').textContent;
+    s._row.querySelector('.rl .n').textContent = (s.querySelector('#f-label').value || '').trim() || s._row.querySelector('.rl .n').textContent;
+    var d = s._row.querySelector('.rl .d'); if (d) d.textContent = (s.querySelector('#f-sound').value || '').trim();
+    closeSheet(); toast('Alarme mise à jour');
+  }
+  function delAlarm() {
+    var s = openSheet; if (!s || !s._row) return;
+    if (s._row.parentNode) s._row.parentNode.removeChild(s._row);
+    closeSheet(); toast('Alarme supprimée');
+  }
+
+  /* ===== docks ===== */
+  function addDock(id) {
+    var addRow = document.querySelector('#dockList .row[data-action="add-dock"]');
+    var idx = document.querySelectorAll('#dockList .row[data-action="dock-detail"]').length;
+    var row = document.createElement('div');
+    row.className = 'row'; row.setAttribute('data-action', 'dock-detail'); row.setAttribute('data-dock', String(idx));
+    row.innerHTML = '<div class="rl"><div class="n" style="display:flex; gap:8px; align-items:center;"><span class="dock-name">Dock ' + id + '</span> <span style="width:7px;height:7px;border-radius:50%;background:var(--teal);"></span></div><div class="d mono">' + id + ' — connecté</div></div>' + chevron();
+    addRow.parentNode.insertBefore(row, addRow);
+  }
+  function saveDockName() {
+    var s = openSheet; if (!s) return;
+    var v = (s.querySelector('#f-dockname').value || '').trim(); if (!v) return;
+    if (s._nameEl) s._nameEl.textContent = v;
+    closeSheet(); toast('Dock renommé');
+  }
+  function removeDock() {
+    var s = openSheet; if (!s) return;
+    if (s._dockRow && s._dockRow.parentNode) s._dockRow.parentNode.removeChild(s._dockRow);
+    closeSheet(); toast('Dock retiré');
+  }
+
+  /* ===== action routes ===== */
+  var actions = {
+    'add-alarm': function () {
+      sheet({
+        title: 'Nouvelle alarme',
+        body:
+          '<div class="field"><label>Heure</label><input class="input" type="time" id="f-time" value="07:00"></div>' +
+          '<div class="field"><label>Nom</label><input class="input" id="f-label" placeholder="Réveil"></div>' +
+          '<div class="field"><label>Jours</label>' + dayChips([0, 1, 2, 3, 4]) + '</div>' +
+          '<div class="field"><label>Son</label><input class="input" id="f-sound" value="Lever du soleil"></div>' +
+          '<button class="btn btn-amber" data-save-alarm>Ajouter l\'alarme</button>'
+      });
+    },
+    'edit-alarm': function (el) {
+      var row = el.closest('.row');
+      var d = row.querySelector('.rl .d');
+      var s = sheet({
+        title: 'Modifier l\'alarme',
+        body:
+          '<div class="field"><label>Heure</label><input class="input" type="time" id="f-time" value="' + toTimeVal(row.querySelector('.rt').textContent) + '"></div>' +
+          '<div class="field"><label>Nom</label><input class="input" id="f-label" value="' + row.querySelector('.rl .n').textContent.trim() + '"></div>' +
+          '<div class="field"><label>Détails</label><input class="input" id="f-sound" value="' + (d ? d.textContent.trim() : '') + '"></div>' +
+          '<div style="display:flex; gap:10px;"><button class="btn btn-danger" data-del-alarm style="flex:1;">Supprimer</button><button class="btn btn-amber" data-save-edit style="flex:1;">Enregistrer</button></div>'
+      });
+      s._row = row;
+    },
+    'city': function () {
+      sheet({
+        title: 'Ville', sub: 'Vos horaires de prière suivent votre ville.',
+        body: '<div class="optlist">' + Object.keys(CITIES).map(function (c) {
+          return '<div class="opt' + (c === state.city ? ' sel' : '') + '" data-city="' + c + '"><div class="o-main"><div class="o-n">' + c + '</div><div class="o-d">Fajr ' + CITIES[c][0] + '</div></div>' + checkSvg() + '</div>';
+        }).join('') + '</div>'
+      });
+    },
+    'reciter': function () {
+      sheet({
+        title: 'Sons & récitateurs', sub: 'La voix de l\'Adhan pour vos alarmes Fajr.',
+        body: '<div class="optlist">' + RECITERS.map(function (r) {
+          return '<div class="opt' + (r === state.reciter ? ' sel' : '') + '" data-reciter="' + r + '"><div class="o-main"><div class="o-n">' + r + '</div><div class="o-d">Adhan</div></div>' + checkSvg() + '</div>';
+        }).join('') + '</div>'
+      });
+    },
+    'notifications': function () {
+      var rows = [['Rappel avant le Fajr', '15 min avant', true], ['Série en danger', 'Avant de la perdre', true], ['Résumé hebdomadaire', 'Chaque dimanche', false], ['Conseils de sommeil', 'De temps en temps', false]];
+      sheet({
+        title: 'Notifications',
+        body: '<div class="card" style="box-shadow:none; margin:0 0 14px;">' + rows.map(function (r) {
+          return '<div class="row"><div class="rl"><div class="n">' + r[0] + '</div><div class="d">' + r[1] + '</div></div><div class="toggle' + (r[2] ? ' on' : '') + '" data-toggle><i></i></div></div>';
+        }).join('') + '</div><button class="btn btn-amber" data-close>Terminé</button>'
+      });
+    },
+    'about': function () {
+      sheet({
+        title: 'À propos de NOD',
+        body:
+          '<div style="text-align:center; padding:4px 0 16px;">' +
+            '<div style="font-family:var(--display); font-weight:800; font-size:36px; letter-spacing:-0.04em; color:var(--txt);">N<span style="color:var(--amber);">O</span>D</div>' +
+            '<div style="font-family:var(--mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mut); margin-top:5px;">نوض · v0.1 · fait au Maroc</div>' +
+          '</div>' +
+          '<div class="card" style="box-shadow:none; margin:0 0 14px;">' +
+            '<div class="row" data-link><div class="rl"><div class="n">Site web</div></div><div class="d">nod.ma</div></div>' +
+            '<div class="row" data-link><div class="rl"><div class="n">Confidentialité</div></div>' + chevron() + '</div>' +
+            '<div class="row" data-link><div class="rl"><div class="n">Conditions</div></div>' + chevron() + '</div>' +
+          '</div>' +
+          '<div style="text-align:center; font-size:12.5px; color:var(--mut); line-height:1.7;">Lève-toi pour ce qui compte.<br><span class="ar">نوض لما يهمّك.</span></div>'
+      });
+    },
+    'add-dock': function () {
+      var s = sheet({
+        title: 'Appairer un NOD', sub: 'Approchez le haut de votre téléphone du dock.',
+        body:
+          '<div class="pairing">' +
+            '<div class="pair-ring" id="pairRing"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="17" r="1.6"/></svg></div>' +
+            '<div class="pair-ph" id="pairPh">Recherche du NOD…<br><span style="font-size:11px;">(appuyez sur le cercle pour simuler)</span></div>' +
+          '</div>'
+      });
+      var done = false;
+      function found() {
+        if (done) return; done = true;
+        if (s._timer) clearTimeout(s._timer);
+        var id = 'NOD·' + pick(['B7', 'C3', 'D9', 'E1', 'F4']);
+        var ring = s.querySelector('#pairRing'); var ph = s.querySelector('#pairPh');
+        ring.classList.add('found');
+        ring.innerHTML = '<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+        ph.innerHTML = '<b style="color:var(--txt);">' + id + '</b> appairé';
+        setTimeout(function () { addDock(id); closeSheet(); toast('Nouveau dock appairé · ' + id); }, 950);
+      }
+      s.querySelector('#pairRing').addEventListener('click', found);
+      s._timer = setTimeout(found, 2300);
+    },
+    'dock-detail': function (el) {
+      var rows = document.querySelectorAll('#dockList .row[data-action="dock-detail"]');
+      var dockRow = rows[parseInt(el.getAttribute('data-dock') || '0', 10)] || rows[0];
+      var nameEl = dockRow ? dockRow.querySelector('.dock-name') : null;
+      var name = nameEl ? nameEl.textContent : 'Dock';
+      var s = sheet({
+        title: name, sub: 'Connecté · dernier réveil il y a 6 h',
+        body:
+          '<div class="field"><label>Nom du dock</label><input class="input" id="f-dockname" value="' + name + '"></div>' +
+          '<button class="btn btn-amber" data-save-dock style="margin-bottom:10px;">Renommer</button>' +
+          '<button class="btn btn-ghost" data-test-alarm style="margin-bottom:10px;">Tester l\'alarme</button>' +
+          '<button class="btn btn-danger" data-remove-dock>Retirer ce dock</button>'
+      });
+      s._dockRow = dockRow; s._nameEl = nameEl;
+    }
+  };
+
+  /* ===== global click delegation ===== */
   document.addEventListener('click', function (e) {
-    var nav = e.target.closest('[data-tab]');
-    if (nav) { go(nav.dataset.tab); return; }
+    if (e.target.closest('[data-close]')) { closeSheet(); return; }
 
     var tg = e.target.closest('[data-toggle]');
     if (tg) { tg.classList.toggle('on'); return; }
 
+    var nav = e.target.closest('[data-tab]');
+    if (nav) { go(nav.dataset.tab); return; }
+
     if (e.target.closest('[data-ring]')) { openRing(); return; }
 
     var lang = e.target.closest('[data-lang]');
-    if (lang) { lang.parentElement.querySelectorAll('[data-lang]').forEach(function (b) { b.classList.remove('on'); }); lang.classList.add('on'); return; }
+    if (lang) { lang.parentElement.querySelectorAll('[data-lang]').forEach(function (b) { b.classList.remove('on'); }); lang.classList.add('on'); toast('Langue · ' + lang.textContent.trim()); return; }
+
+    var cityOpt = e.target.closest('[data-city]');
+    if (cityOpt) { setCity(cityOpt.getAttribute('data-city')); toast('Ville · ' + cityOpt.getAttribute('data-city')); closeSheet(); return; }
+
+    var recOpt = e.target.closest('[data-reciter]');
+    if (recOpt) { setReciter(recOpt.getAttribute('data-reciter')); toast('Récitateur · ' + recOpt.getAttribute('data-reciter')); closeSheet(); return; }
+
+    var day = e.target.closest('.day[data-day]');
+    if (day) { day.classList.toggle('on'); return; }
+
+    if (e.target.closest('[data-save-alarm]')) { saveNewAlarm(); return; }
+    if (e.target.closest('[data-save-edit]')) { saveEditAlarm(); return; }
+    if (e.target.closest('[data-del-alarm]')) { delAlarm(); return; }
+    if (e.target.closest('[data-save-dock]')) { saveDockName(); return; }
+    if (e.target.closest('[data-remove-dock]')) { removeDock(); return; }
+    if (e.target.closest('[data-test-alarm]')) { closeSheet(); openRing(); return; }
+    if (e.target.closest('[data-link]')) { toast('Bientôt disponible'); return; }
+
+    var act = e.target.closest('[data-action]');
+    if (act) { var fn = actions[act.getAttribute('data-action')]; if (fn) fn(act); return; }
   });
 
-  /* sonnerie + lever du soleil */
+  /* ===== sonnerie + lever du soleil ===== */
   var ring = document.getElementById('ringing');
   var ringTap = document.getElementById('ringTap');
   function openRing() { ring.classList.remove('risen'); ring.classList.add('show'); }
   ringTap.addEventListener('click', function () {
     ring.classList.add('risen');
-    setTimeout(function () { ring.classList.remove('show', 'risen'); }, 3400);
+    setTimeout(function () { ring.classList.remove('show', 'risen'); }, 5400);
   });
 
-  /* minuteur focus */
+  /* ===== minuteur focus ===== */
   var fStart = document.getElementById('focusStart');
   var fTimer = document.getElementById('focusTimer');
   var fState = document.getElementById('focusState');
